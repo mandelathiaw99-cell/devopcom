@@ -87,9 +87,9 @@ export default function DocumentUpload({ clientId, documents, setDocuments }: Do
         </div>
         <label style={{
           padding: '8px 16px',
-          background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+          background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
           color: 'var(--black)', fontWeight: 600, fontSize: '11px',
-          fontFamily: "'Outfit', sans-serif",
+          fontFamily: "'Inter', sans-serif",
           cursor: uploading ? 'not-allowed' : 'pointer',
           opacity: uploading ? .6 : 1,
           display: 'inline-block',
@@ -100,8 +100,8 @@ export default function DocumentUpload({ clientId, documents, setDocuments }: Do
       </div>
 
       {documents.length === 0 ? (
-        <div style={{ background: 'var(--bg)', padding: '24px', border: '1px solid rgba(212,160,23,.08)', textAlign: 'center' }}>
-          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '14px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>
+        <div style={{ background: 'var(--bg)', padding: '24px', border: '1px solid rgba(10,125,92,.08)', textAlign: 'center' }}>
+          <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '14px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>
             Aucun document — envoyez des fichiers au client
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function DocumentUpload({ clientId, documents, setDocuments }: Do
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 padding: '12px 16px',
-                background: 'var(--bg)', border: '1px solid rgba(212,160,23,.08)',
+                background: 'var(--bg)', border: '1px solid rgba(10,125,92,.08)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -131,7 +131,7 @@ export default function DocumentUpload({ clientId, documents, setDocuments }: Do
               <div style={{ display: 'flex', gap: '8px' }}>
                 <a href={doc.url} target="_blank" rel="noopener noreferrer" style={{
                   fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '1px',
-                  padding: '6px 12px', border: '1px solid rgba(212,160,23,.2)',
+                  padding: '6px 12px', border: '1px solid rgba(10,125,92,.2)',
                   color: 'var(--gold)', textDecoration: 'none', textTransform: 'uppercase',
                 }}>↓ Voir</a>
                 <button onClick={() => handleDelete(doc.id, doc.url)} style={{

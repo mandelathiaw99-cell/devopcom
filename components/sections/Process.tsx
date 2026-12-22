@@ -40,7 +40,7 @@ export default function Process() {
         </div>
 
         <h2 style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Space Grotesk', sans-serif",
           fontSize: 'clamp(44px, 6vw, 80px)', fontWeight: 300,
           lineHeight: .92, marginBottom: '56px', letterSpacing: '-1px', color: 'var(--white)',
         }}>
@@ -53,7 +53,7 @@ export default function Process() {
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
         gap: '1px',
-        background: 'rgba(212,160,23,.06)',
+        background: 'rgba(10,125,92,.06)',
       }}>
         {steps.map((step, i) => (
           <motion.div
@@ -69,9 +69,9 @@ export default function Process() {
             }}
           >
             <div style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: '96px', fontWeight: 600,
-              color: 'rgba(212,160,23,.05)',
+              color: 'rgba(10,125,92,.05)',
               position: 'absolute', top: 0, right: '8px',
               lineHeight: 1, pointerEvents: 'none',
             }}>{step.num}</div>
@@ -81,11 +81,11 @@ export default function Process() {
               whileInView={{ width: '32px' }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.15 + 0.3, duration: 0.5 }}
-              style={{ height: '2px', background: 'rgba(212,160,23,.2)', marginBottom: '28px' }}
+              style={{ height: '2px', background: 'rgba(10,125,92,.2)', marginBottom: '28px' }}
             />
 
             <h3 style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: '22px', fontWeight: 600,
               color: 'var(--gold)', marginBottom: '12px',
             }}>{step.title}</h3>

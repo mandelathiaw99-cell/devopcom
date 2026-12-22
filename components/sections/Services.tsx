@@ -54,7 +54,7 @@ export default function Services() {
         </div>
 
         <h2 style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Space Grotesk', sans-serif",
           fontSize: 'clamp(44px, 6vw, 80px)', fontWeight: 300,
           lineHeight: .92, marginBottom: '56px', letterSpacing: '-1px', color: 'var(--white)',
         }}>
@@ -66,7 +66,7 @@ export default function Services() {
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
         gap: '1px',
-        background: 'rgba(212,160,23,.06)',
+        background: 'rgba(10,125,92,.06)',
       }}>
         {services.map((svc, i) => (
           <motion.div
@@ -83,25 +83,25 @@ export default function Services() {
             }}
           >
             <div style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: '80px', fontWeight: 600,
-              color: 'rgba(212,160,23,.05)',
+              color: 'rgba(10,125,92,.05)',
               position: 'absolute', bottom: '-12px', right: '16px',
               lineHeight: 1, pointerEvents: 'none',
             }}>{svc.num}</div>
 
             <motion.div
-              whileHover={{ scale: 1.1, borderColor: 'rgba(212,160,23,.4)' }}
+              whileHover={{ scale: 1.1, borderColor: 'rgba(10,125,92,.4)' }}
               style={{
                 width: '44px', height: '44px', marginBottom: '24px',
-                background: 'rgba(212,160,23,.08)',
-                border: '1px solid rgba(212,160,23,.15)',
+                background: 'rgba(10,125,92,.08)',
+                border: '1px solid rgba(10,125,92,.15)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '18px',
               }}>{svc.icon}</motion.div>
 
             <h3 style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: '24px', fontWeight: 600,
               color: 'var(--gold)', marginBottom: '14px', lineHeight: 1.1,
             }}>{svc.title}</h3>
@@ -114,7 +114,7 @@ export default function Services() {
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '8px', letterSpacing: '1px',
                   padding: '3px 8px',
-                  border: '1px solid rgba(212,160,23,.15)',
+                  border: '1px solid rgba(10,125,92,.15)',
                   color: 'var(--blue-muted)',
                 }}>{tag}</span>
               ))}

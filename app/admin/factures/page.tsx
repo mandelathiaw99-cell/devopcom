@@ -97,10 +97,10 @@ export default function AdminFactures() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'pending': return '#d4a017'
+      case 'pending': return '#0A7D5C'
       case 'paid': return '#22c55e'
       case 'overdue': return '#ef4444'
-      default: return '#8a9ab5'
+      default: return '#4A5568'
     }
   }
 
@@ -113,7 +113,7 @@ export default function AdminFactures() {
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
+      <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
     </div>
   )
 
@@ -123,14 +123,14 @@ export default function AdminFactures() {
       {/* Sidebar */}
       <div style={{
         width: '220px', background: 'var(--bg2)',
-        borderRight: '1px solid rgba(212,160,23,.08)',
+        borderRight: '1px solid rgba(10,125,92,.08)',
         display: 'flex', flexDirection: 'column',
         position: 'fixed', top: 0, left: 0, bottom: 0,
       }}>
-        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(10,125,92,.08)' }}>
           <div style={{
-            fontFamily: "'Orbitron', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
-            background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
+            fontFamily: "'Space Grotesk', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
+            background: 'linear-gradient(90deg, #0B1B33, #0B1B33, #0B1B33, #0B1B33)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1,
           }}>DEVOP</div>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '7px', letterSpacing: '4px', color: 'var(--gold)', textTransform: 'uppercase', opacity: .7 }}>C · O · M · ADMIN</div>
@@ -148,23 +148,23 @@ export default function AdminFactures() {
               color: item.href === '/admin/factures' ? 'var(--gold)' : 'rgba(138,154,181,.6)',
               textDecoration: 'none',
               borderLeft: item.href === '/admin/factures' ? '2px solid var(--gold)' : '2px solid transparent',
-              background: item.href === '/admin/factures' ? 'rgba(212,160,23,.04)' : 'transparent',
+              background: item.href === '/admin/factures' ? 'rgba(10,125,92,.04)' : 'transparent',
             }}>{item.label}</Link>
           ))}
         </nav>
-        <div style={{ padding: '20px', borderTop: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '20px', borderTop: '1px solid rgba(10,125,92,.08)' }}>
           <Link href="/" style={{
             display: 'block', textAlign: 'center', padding: '8px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px',
             letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', textDecoration: 'none',
-            border: '1px solid rgba(212,160,23,.15)', marginBottom: '8px',
+            border: '1px solid rgba(10,125,92,.15)', marginBottom: '8px',
           }}>← Site public</Link>
           <button onClick={async () => { await supabase.auth.signOut(); router.push('/') }} style={{
             width: '100%', padding: '10px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', background: 'transparent',
-            border: '1px solid rgba(212,160,23,.15)', cursor: 'pointer',
+            border: '1px solid rgba(10,125,92,.15)', cursor: 'pointer',
           }}>Déconnexion</button>
         </div>
       </div>
@@ -174,15 +174,15 @@ export default function AdminFactures() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px' }}>
           <div>
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>Administration</div>
-            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '40px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
+            <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '40px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
               Mes <em style={{ color: 'var(--gold)', fontWeight: 600 }}>factures.</em>
             </h1>
           </div>
           <button onClick={() => setShowForm(!showForm)} style={{
             padding: '12px 24px',
-            background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+            background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
             color: 'var(--black)', fontWeight: 600, fontSize: '12px',
-            fontFamily: "'Outfit', sans-serif", border: 'none', cursor: 'pointer',
+            fontFamily: "'Inter', sans-serif", border: 'none', cursor: 'pointer',
           }}>
             {showForm ? 'Annuler' : '+ Nouvelle facture'}
           </button>
@@ -197,10 +197,10 @@ export default function AdminFactures() {
           ].map(kpi => (
             <div key={kpi.label} style={{
               background: 'var(--bg2)', padding: '20px',
-              border: '1px solid rgba(212,160,23,.08)',
+              border: '1px solid rgba(10,125,92,.08)',
               borderBottom: '2px solid var(--gold)',
             }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '36px', fontWeight: 600, color: 'var(--gold)', lineHeight: 1 }}>{kpi.val}</div>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '36px', fontWeight: 600, color: 'var(--gold)', lineHeight: 1 }}>{kpi.val}</div>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--blue-muted)', marginTop: '4px' }}>{kpi.label}</div>
             </div>
           ))}
@@ -210,9 +210,9 @@ export default function AdminFactures() {
         {showForm && (
           <div style={{
             background: 'var(--bg2)', padding: '32px',
-            border: '1px solid rgba(212,160,23,.2)', marginBottom: '24px',
+            border: '1px solid rgba(10,125,92,.2)', marginBottom: '24px',
           }}>
-            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>
+            <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>
               Nouvelle facture
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
@@ -220,8 +220,8 @@ export default function AdminFactures() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Client *</label>
                 <select value={clientId} onChange={e => setClientId(e.target.value)} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }}>
                   <option value="">Sélectionner un client</option>
                   {clients.map(c => (
@@ -233,16 +233,16 @@ export default function AdminFactures() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Montant (€) *</label>
                 <input type="number" value={amount} onChange={e => setAmount(e.target.value)} placeholder="1500" style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }} />
               </div>
               <div>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Statut</label>
                 <select value={status} onChange={e => setStatus(e.target.value)} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }}>
                   <option value="pending">En attente</option>
                   <option value="paid">Payée</option>
@@ -253,16 +253,16 @@ export default function AdminFactures() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Date d'échéance</label>
                 <input type="date" value={dueDate} onChange={e => setDueDate(e.target.value)} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }} />
               </div>
             </div>
             <button onClick={handleCreate} disabled={saving} style={{
               marginTop: '24px', padding: '14px 32px',
-              background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+              background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-              fontFamily: "'Outfit', sans-serif", border: 'none', cursor: 'pointer',
+              fontFamily: "'Inter', sans-serif", border: 'none', cursor: 'pointer',
             }}>
               {saving ? 'Création...' : 'Créer la facture →'}
             </button>
@@ -270,12 +270,12 @@ export default function AdminFactures() {
         )}
 
         {/* Liste factures */}
-        <div style={{ background: 'var(--bg2)', border: '1px solid rgba(212,160,23,.08)', overflow: 'hidden' }}>
+        <div style={{ background: 'var(--bg2)', border: '1px solid rgba(10,125,92,.08)', overflow: 'hidden' }}>
           <div style={{
             display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr',
             padding: '14px 24px',
-            borderBottom: '1px solid rgba(212,160,23,.08)',
-            background: 'rgba(212,160,23,.04)',
+            borderBottom: '1px solid rgba(10,125,92,.08)',
+            background: 'rgba(10,125,92,.04)',
           }}>
             {['Numéro', 'Client', 'Montant', 'Échéance', 'Statut'].map(h => (
               <div key={h} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', opacity: .7 }}>{h}</div>
@@ -284,21 +284,21 @@ export default function AdminFactures() {
 
           {invoices.length === 0 ? (
             <div style={{ padding: '32px', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>Aucune facture</div>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>Aucune facture</div>
             </div>
           ) : (
             invoices.map((invoice, i) => (
               <div key={invoice.id} style={{
                 display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr 1fr',
                 padding: '16px 24px',
-                borderBottom: i < invoices.length - 1 ? '1px solid rgba(212,160,23,.05)' : 'none',
+                borderBottom: i < invoices.length - 1 ? '1px solid rgba(10,125,92,.05)' : 'none',
                 alignItems: 'center',
               }}>
                 <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: 'var(--blue-muted)' }}>
                   #{invoice.id.slice(0, 8).toUpperCase()}
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--white)' }}>{getClientName(invoice.client_id)}</div>
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '20px', fontWeight: 600, color: 'var(--white)' }}>{invoice.amount}€</div>
+                <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '20px', fontWeight: 600, color: 'var(--white)' }}>{invoice.amount}€</div>
                 <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: 'var(--blue-muted)' }}>
                   {invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('fr-FR') : '—'}
                 </div>

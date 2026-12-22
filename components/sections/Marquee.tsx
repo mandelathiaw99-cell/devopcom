@@ -9,8 +9,8 @@ export default function Marquee() {
   return (
     <div style={{
       overflow: 'hidden', padding: '12px 0',
-      borderTop: '1px solid rgba(212,160,23,.08)',
-      borderBottom: '1px solid rgba(212,160,23,.08)',
+      borderTop: '1px solid rgba(10,125,92,.08)',
+      borderBottom: '1px solid rgba(10,125,92,.08)',
       background: 'var(--bg2)',
     }}>
       <div style={{

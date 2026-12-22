@@ -103,7 +103,7 @@ export default function Messages() {
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
+      <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
     </div>
   )
 
@@ -113,14 +113,14 @@ export default function Messages() {
       {/* Sidebar */}
       <div style={{
         width: '220px', background: 'var(--bg2)',
-        borderRight: '1px solid rgba(212,160,23,.08)',
+        borderRight: '1px solid rgba(10,125,92,.08)',
         display: 'flex', flexDirection: 'column',
         position: 'fixed', top: 0, left: 0, bottom: 0,
       }}>
-        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(10,125,92,.08)' }}>
           <div style={{
-            fontFamily: "'Orbitron', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
-            background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
+            fontFamily: "'Space Grotesk', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
+            background: 'linear-gradient(90deg, #0B1B33, #0B1B33, #0B1B33, #0B1B33)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1,
           }}>DEVOP</div>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '7px', letterSpacing: '4px', color: 'var(--gold)', textTransform: 'uppercase', opacity: .7 }}>C · O · M</div>
@@ -140,7 +140,7 @@ export default function Messages() {
               color: item.href === '/dashboard/messages' ? 'var(--gold)' : 'rgba(138,154,181,.6)',
               textDecoration: 'none',
               borderLeft: item.href === '/dashboard/messages' ? '2px solid var(--gold)' : '2px solid transparent',
-              background: item.href === '/dashboard/messages' ? 'rgba(212,160,23,.04)' : 'transparent',
+              background: item.href === '/dashboard/messages' ? 'rgba(10,125,92,.04)' : 'transparent',
             }}>{item.label}</Link>
           ))}
         </nav>
@@ -149,7 +149,7 @@ export default function Messages() {
             width: '100%', padding: '10px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', background: 'transparent',
-            border: '1px solid rgba(212,160,23,.15)', cursor: 'pointer',
+            border: '1px solid rgba(10,125,92,.15)', cursor: 'pointer',
           }}>Déconnexion</button>
         </div>
       </div>
@@ -158,21 +158,21 @@ export default function Messages() {
       <div style={{ marginLeft: '220px', flex: 1, padding: '32px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ marginBottom: '32px' }}>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>Messages</div>
-          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '40px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
+          <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '40px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
             Mes <em style={{ color: 'var(--gold)', fontWeight: 600 }}>messages.</em>
           </h1>
         </div>
 
         <div style={{
           flex: 1, background: 'var(--bg2)',
-          border: '1px solid rgba(212,160,23,.08)',
+          border: '1px solid rgba(10,125,92,.08)',
           display: 'flex', flexDirection: 'column',
           minHeight: '400px',
         }}>
           <div style={{ flex: 1, padding: '24px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {messages.length === 0 ? (
               <div style={{ textAlign: 'center', marginTop: '60px' }}>
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '20px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>
+                <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '20px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>
                   Aucun message pour le moment.
                 </div>
                 <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', letterSpacing: '2px', color: 'var(--blue-muted)', textTransform: 'uppercase', marginTop: '8px' }}>
@@ -188,9 +188,9 @@ export default function Messages() {
                   <div style={{
                     maxWidth: '60%', padding: '12px 16px',
                     background: msg.sender_id === userId
-                      ? 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)'
+                      ? 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)'
                       : 'rgba(255,255,255,0.06)',
-                    border: msg.sender_id === userId ? 'none' : '1px solid rgba(212,160,23,.15)',
+                    border: msg.sender_id === userId ? 'none' : '1px solid rgba(10,125,92,.15)',
                   }}>
                     {msg.sender_id !== userId && (
                       <div style={{
@@ -221,7 +221,7 @@ export default function Messages() {
 
           <div style={{
             padding: '16px 24px',
-            borderTop: '1px solid rgba(212,160,23,.08)',
+            borderTop: '1px solid rgba(10,125,92,.08)',
             display: 'flex', gap: '12px',
           }}>
             <input
@@ -232,17 +232,17 @@ export default function Messages() {
               placeholder="Écrivez votre message..."
               style={{
                 flex: 1, padding: '12px 16px',
-                background: 'rgba(212,160,23,.04)',
-                border: '1px solid rgba(212,160,23,.15)',
+                background: 'rgba(10,125,92,.04)',
+                border: '1px solid rgba(10,125,92,.15)',
                 color: 'var(--white)',
-                fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
               }}
             />
             <button onClick={handleSend} disabled={sending} style={{
               padding: '12px 24px',
-              background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+              background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               color: 'var(--black)', fontWeight: 600, fontSize: '12px',
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "'Inter', sans-serif",
               border: 'none', cursor: sending ? 'not-allowed' : 'pointer',
             }}>
               {sending ? '...' : 'Envoyer →'}

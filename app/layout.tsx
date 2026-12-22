@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: 'DevopCom — Agence Digitale Bordeaux | Développement Web & Communication',
     template: '%s | DevopCom Bordeaux',
   },
-  description: 'DevopCom, agence digitale à Bordeaux. Développement web Next.js, communication digitale, stratégie. Sites web sur-mesure, applications, identité visuelle. Devis gratuit.',
+  description: 'DevopCom, agence digitale à Bordeaux. Sites vitrines, plateformes et applications web sur-mesure à Bordeaux, avec la communication qui va avec. Réponse sous 48 h, devis gratuit.',
   keywords: [
     'agence digitale bordeaux',
     'développement web bordeaux',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     url: 'https://devopcom.fr',
     siteName: 'DevopCom',
     title: 'DevopCom — Agence Digitale Bordeaux | Développement Web & Communication',
-    description: 'DevopCom, agence digitale à Bordeaux. Développement web Next.js, communication digitale, stratégie. Sites web sur-mesure, applications, identité visuelle. Devis gratuit.',
+    description: 'DevopCom, agence digitale à Bordeaux. Sites vitrines, plateformes et applications web sur-mesure à Bordeaux, avec la communication qui va avec. Réponse sous 48 h, devis gratuit.',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'DevopCom — Agence Digitale Bordeaux' }],
   },
   twitter: {
@@ -67,7 +67,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

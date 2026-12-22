@@ -49,7 +49,7 @@ export default function Contact() {
       {/* Header */}
       <div style={{
         padding: '80px 56px 60px',
-        borderBottom: '1px solid rgba(212,160,23,.08)',
+        borderBottom: '1px solid rgba(10,125,92,.08)',
         position: 'relative', overflow: 'hidden',
       }}>
         <motion.div
@@ -66,7 +66,7 @@ export default function Contact() {
           </div>
 
           <h1 style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(48px, 8vw, 100px)', fontWeight: 300,
             lineHeight: .88, letterSpacing: '-2px', color: 'var(--white)', marginBottom: '24px',
           }}>
@@ -75,7 +75,7 @@ export default function Contact() {
           </h1>
 
           <p style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(16px, 2vw, 20px)', color: 'var(--blue-muted)',
             fontStyle: 'italic', maxWidth: '600px', lineHeight: 1.7,
           }}>
@@ -100,11 +100,11 @@ export default function Contact() {
           style={{
             padding: '60px 56px',
             background: 'var(--bg2)',
-            borderRight: '1px solid rgba(212,160,23,.08)',
+            borderRight: '1px solid rgba(10,125,92,.08)',
           }}
         >
           <div style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: '28px', fontWeight: 600, color: 'var(--gold)', marginBottom: '32px',
           }}>Informations</div>
 
@@ -118,7 +118,7 @@ export default function Contact() {
                 style={{
                   display: 'flex', gap: '16px', alignItems: 'flex-start',
                   padding: '20px', background: 'var(--bg)',
-                  border: '1px solid rgba(212,160,23,.08)',
+                  border: '1px solid rgba(10,125,92,.08)',
                 }}
               >
                 <span style={{ fontSize: '20px', flexShrink: 0 }}>{info.icon}</span>
@@ -152,11 +152,11 @@ export default function Contact() {
                   href={r.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05, borderColor: 'rgba(212,160,23,.5)' }}
+                  whileHover={{ scale: 1.05, borderColor: 'rgba(10,125,92,.5)' }}
                   style={{
                     fontFamily: "'JetBrains Mono', monospace",
                     fontSize: '9px', letterSpacing: '1px', textTransform: 'uppercase',
-                    padding: '8px 14px', border: '1px solid rgba(212,160,23,.15)',
+                    padding: '8px 14px', border: '1px solid rgba(10,125,92,.15)',
                     color: 'var(--blue-muted)', textDecoration: 'none',
                   }}
                 >{r.label}</motion.a>
@@ -178,7 +178,7 @@ export default function Contact() {
                 fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
                 color: 'var(--black)', textDecoration: 'none',
                 padding: '12px 24px',
-                background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               }}>Faire le questionnaire →</Link>
             </motion.div>
           </div>
@@ -200,11 +200,11 @@ export default function Contact() {
                 style={{ fontSize: '64px', marginBottom: '24px' }}
               >✦</motion.div>
               <h2 style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: '40px', fontWeight: 300, color: 'var(--gold)', marginBottom: '16px',
               }}>Message envoyé !</h2>
               <p style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: '18px', color: 'var(--blue-muted)', fontStyle: 'italic', marginBottom: '32px',
               }}>
                 Je vous recontacte sous 48h.
@@ -213,13 +213,13 @@ export default function Contact() {
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
                 color: 'var(--blue-muted)', background: 'transparent',
-                border: '1px solid rgba(212,160,23,.15)', padding: '10px 24px', cursor: 'pointer',
+                border: '1px solid rgba(10,125,92,.15)', padding: '10px 24px', cursor: 'pointer',
               }}>Envoyer un autre message</button>
             </div>
           ) : (
             <>
               <div style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: '28px', fontWeight: 600, color: 'var(--gold)', marginBottom: '32px',
               }}>Votre message</div>
 
@@ -236,8 +236,8 @@ export default function Contact() {
                     placeholder="Votre nom"
                     style={{
                       width: '100%', padding: '12px 16px',
-                      background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                      color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                      background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                      color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                     }}
                   />
                 </div>
@@ -252,8 +252,8 @@ export default function Contact() {
                     placeholder="votre@email.com"
                     style={{
                       width: '100%', padding: '12px 16px',
-                      background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                      color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                      background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                      color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                     }}
                   />
                 </div>
@@ -271,8 +271,8 @@ export default function Contact() {
                   placeholder="Objet de votre message"
                   style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                   }}
                 />
               </div>
@@ -290,8 +290,8 @@ export default function Contact() {
                   rows={6}
                   style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px',
                     outline: 'none', resize: 'vertical',
                   }}
                 />
@@ -314,9 +314,9 @@ export default function Contact() {
                 whileTap={{ scale: 0.98 }}
                 style={{
                   width: '100%', padding: '16px',
-                  background: (!name || !email || !message) ? 'rgba(212,160,23,.3)' : 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                  background: (!name || !email || !message) ? 'rgba(10,125,92,.3)' : 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                   color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-                  fontFamily: "'Outfit', sans-serif",
+                  fontFamily: "'Inter', sans-serif",
                   border: 'none', cursor: (!name || !email || !message) ? 'not-allowed' : 'pointer',
                   letterSpacing: '1px',
                 }}

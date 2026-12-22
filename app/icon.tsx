@@ -10,7 +10,7 @@ export default function Icon() {
         style={{
           width: 32,
           height: 32,
-          background: '#0a1220',
+          background: '#FFFFFF',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -21,7 +21,7 @@ export default function Icon() {
         <div style={{
           position: 'absolute',
           inset: 1,
-          border: '1px solid #d4a017',
+          border: '1px solid #0A7D5C',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -31,9 +31,9 @@ export default function Icon() {
             fontFamily: 'serif',
             fontSize: 18,
             fontWeight: 900,
-            background: 'linear-gradient(135deg, #f5d480, #d4a017)',
+            background: 'linear-gradient(135deg, #12B886, #0A7D5C)',
             backgroundClip: 'text',
-            color: '#d4a017',
+            color: '#0A7D5C',
             letterSpacing: '-1px',
           }}>
             D
