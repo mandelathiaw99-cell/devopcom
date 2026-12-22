@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { ouvrirDocument } from '@/lib/documents'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
@@ -202,11 +203,10 @@ export default function Documents() {
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '12px' }}>
             {documents.map((doc, i) => (
-              <motion.a
+              <motion.button
+                type="button"
                 key={doc.id}
-                href={doc.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => ouvrirDocument(doc.url)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
@@ -214,7 +214,7 @@ export default function Documents() {
                 style={{
                   background: 'var(--bg2)', padding: '24px',
                   border: '1px solid rgba(10,125,92,.08)',
-                  textDecoration: 'none', display: 'block',
+                  textAlign: 'left', font: 'inherit', cursor: 'pointer', display: 'block',
                 }}
               >
                 <div style={{ fontSize: '32px', marginBottom: '12px' }}>{getTypeIcon(doc.type)}</div>
@@ -230,7 +230,7 @@ export default function Documents() {
                 }}>
                   Télécharger →
                 </div>
-              </motion.a>
+              </motion.button>
             ))}
           </div>
         )}

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { cheminDocument, ouvrirDocument } from '@/lib/documents'
 import { motion } from 'framer-motion'
 
 interface Document {
@@ -63,8 +64,7 @@ export default function DocumentUpload({ clientId, documents, setDocuments }: Do
   }
 
   const handleDelete = async (docId: string, docUrl: string) => {
-    const path = docUrl.split('/documents/')[1]
-    await supabase.storage.from('documents').remove([path])
+    await supabase.storage.from('documents').remove([cheminDocument(docUrl)])
     await supabase.from('documents').delete().eq('id', docId)
     setDocuments(documents.filter(d => d.id !== docId))
   }
@@ -129,11 +129,11 @@ export default function DocumentUpload({ clientId, documents, setDocuments }: Do
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '8px' }}>
-                <a href={doc.url} target="_blank" rel="noopener noreferrer" style={{
+                <button type="button" onClick={() => ouvrirDocument(doc.url)} style={{
                   fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '1px',
                   padding: '6px 12px', border: '1px solid rgba(10,125,92,.2)',
-                  color: 'var(--gold)', textDecoration: 'none', textTransform: 'uppercase',
-                }}>↓ Voir</a>
+                  color: 'var(--gold)', background: 'transparent', cursor: 'pointer', textTransform: 'uppercase',
+                }}>↓ Voir</button>
                 <button onClick={() => handleDelete(doc.id, doc.url)} style={{
                   fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '1px',
                   padding: '6px 12px', border: '1px solid rgba(239,68,68,.2)',
