@@ -20,7 +20,7 @@ export default function RGPD() {
             content: [
               'Le responsable du traitement des données personnelles collectées sur le site devopcom.fr est :',
               'DevopCom — Mandela Thiaw',
-              'Email : contact@devopcom.fr',
+              'Email : mandelathiaw99@gmail.com',
               'Siège social : Bordeaux, France',
             ]
           },
@@ -94,7 +94,7 @@ export default function RGPD() {
           {
             title: '8. Exercer vos droits',
             content: [
-              'Pour exercer vos droits, contactez-nous par email à : contact@devopcom.fr',
+              'Pour exercer vos droits, contactez-nous par email à : mandelathiaw99@gmail.com',
               'Nous nous engageons à répondre à toute demande dans un délai maximum d\'un mois.',
               'En cas de réponse insatisfaisante, vous pouvez introduire une réclamation auprès de la CNIL (Commission Nationale de l\'Informatique et des Libertés) : www.cnil.fr',
             ]

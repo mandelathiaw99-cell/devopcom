@@ -134,11 +134,11 @@ export default function Devis() {
       if (res.ok) {
         setSent(true)
       } else {
-        alert("L'envoi n'a pas abouti. Réessayez ou écrivez à contact@devopcom.fr.")
+        alert("L'envoi n'a pas abouti. Réessayez ou écrivez à mandelathiaw99@gmail.com.")
       }
     } catch (error) {
       console.error(error)
-      alert("L'envoi n'a pas abouti. Réessayez ou écrivez à contact@devopcom.fr.")
+      alert("L'envoi n'a pas abouti. Réessayez ou écrivez à mandelathiaw99@gmail.com.")
     }
     setSending(false)
   }

@@ -44,8 +44,8 @@ export default function Footer() {
           <p style={{ marginTop: '16px', fontSize: '15px', lineHeight: 1.6, maxWidth: '300px' }}>
             Agence web et communication à Bordeaux. Sites, plateformes et contenus sur-mesure.
           </p>
-          <a href="mailto:contact@devopcom.fr" style={{ display: 'inline-block', marginTop: '16px', fontSize: '15px', fontWeight: 600, color: 'var(--green)', textDecoration: 'none' }}>
-            contact@devopcom.fr
+          <a href="mailto:mandelathiaw99@gmail.com" style={{ display: 'inline-block', marginTop: '16px', fontSize: '15px', fontWeight: 600, color: 'var(--green)', textDecoration: 'none' }}>
+            mandelathiaw99@gmail.com
           </a>
         </div>
         {cols.map(col => (

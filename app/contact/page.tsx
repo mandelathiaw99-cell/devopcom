@@ -37,14 +37,14 @@ export default function Contact() {
   }
 
   const infos = [
-    { label: 'Email', value: 'contact@devopcom.fr', icon: '✉' },
+    { label: 'Email', value: 'mandelathiaw99@gmail.com', icon: '✉' },
     { label: 'Localisation', value: 'Bordeaux, France', icon: '📍' },
     { label: 'Disponibilité', value: 'Lun — Ven, 9h — 18h', icon: '🕐' },
     { label: 'Réponse garantie', value: 'Sous 48h', icon: '⚡' },
   ]
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingTop: '68px' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingTop: '68px', overflowX: 'clip' }}>
 
       {/* Header */}
       <div style={{

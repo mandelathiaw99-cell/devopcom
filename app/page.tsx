@@ -216,7 +216,7 @@ export default function Home() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, position: 'relative' }}>
               <Link href="/devis" className="dc-btn dc-btn-mint">Demander un devis gratuit</Link>
-              <a href="mailto:contact@devopcom.fr" className="dc-btn" style={{ color: '#fff', border: '1px solid #3A5580' }}>contact@devopcom.fr</a>
+              <a href="mailto:mandelathiaw99@gmail.com" className="dc-btn" style={{ color: '#fff', border: '1px solid #3A5580' }}>mandelathiaw99@gmail.com</a>
             </div>
           </div>
         </div>

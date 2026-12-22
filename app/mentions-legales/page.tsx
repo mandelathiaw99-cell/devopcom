@@ -22,7 +22,7 @@ export default function MentionsLegales() {
               'Le site devopcom.fr est édité par DevopCom, agence de communication et développement digital.',
               'Statut : Auto-entrepreneur / Entreprise individuelle',
               'Responsable de publication : Mandela Thiaw',
-              'Email : contact@devopcom.fr',
+              'Email : mandelathiaw99@gmail.com',
               'Siège social : Bordeaux, France',
             ]
           },
@@ -63,7 +63,7 @@ export default function MentionsLegales() {
           {
             title: '7. Contact',
             content: [
-              'Pour toute question relative au site ou à son contenu, vous pouvez nous contacter à : contact@devopcom.fr',
+              'Pour toute question relative au site ou à son contenu, vous pouvez nous contacter à : mandelathiaw99@gmail.com',
             ]
           },
         ].map((section, i) => (

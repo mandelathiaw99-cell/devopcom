@@ -61,7 +61,7 @@ export default function CGU() {
             content: [
               'DevopCom collecte et traite les données personnelles des utilisateurs conformément à sa politique de confidentialité (RGPD).',
               'Les données collectées sont utilisées uniquement dans le cadre de la relation commerciale et ne sont pas cédées à des tiers sans consentement.',
-              'Pour exercer vos droits, consultez notre page RGPD ou contactez-nous à : contact@devopcom.fr',
+              'Pour exercer vos droits, consultez notre page RGPD ou contactez-nous à : mandelathiaw99@gmail.com',
             ]
           },
           {
