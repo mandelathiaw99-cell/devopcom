@@ -120,7 +120,7 @@ export default function Devis() {
     if (!name || !email) return
     setSending(true)
     try {
-      await fetch('/api/devis', {
+      const res = await fetch('/api/devis', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -131,9 +131,14 @@ export default function Devis() {
           answers,
         }),
       })
-      setSent(true)
+      if (res.ok) {
+        setSent(true)
+      } else {
+        alert("L'envoi n'a pas abouti. Réessayez ou écrivez à contact@devopcom.fr.")
+      }
     } catch (error) {
       console.error(error)
+      alert("L'envoi n'a pas abouti. Réessayez ou écrivez à contact@devopcom.fr.")
     }
     setSending(false)
   }
@@ -147,13 +152,13 @@ export default function Devis() {
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
         height: '68px', padding: '0 24px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        background: 'rgba(10,18,32,.95)', backdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(212,160,23,.1)',
+        background: 'rgba(255,255,255,.97)', backdropFilter: 'blur(20px)',
+        borderBottom: '1px solid rgba(10,125,92,.1)',
       }}>
         <Link href="/" style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: '1px' }}>
           <div style={{
-            fontFamily: "'Orbitron', sans-serif", fontSize: '17px', fontWeight: 900, letterSpacing: '3px',
-            background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
+            fontFamily: "'Space Grotesk', sans-serif", fontSize: '17px', fontWeight: 900, letterSpacing: '3px',
+            background: 'linear-gradient(90deg, #0B1B33, #0B1B33, #0B1B33, #0B1B33)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1,
           }}>DEVOP</div>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '7px', letterSpacing: '5px', textTransform: 'uppercase', color: 'var(--gold)' }}>C · O · M</div>
@@ -174,19 +179,19 @@ export default function Devis() {
                 letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px',
               }}>Questionnaire devis — {currentStep + 1}/{steps.length}</div>
               <h1 style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: 'clamp(32px, 6vw, 52px)', fontWeight: 300,
                 color: 'var(--white)', lineHeight: 1.1,
               }}>{steps[currentStep].question}</h1>
             </div>
 
             <div style={{
-              height: '2px', background: 'rgba(212,160,23,.1)',
+              height: '2px', background: 'rgba(10,125,92,.1)',
               marginBottom: '48px', borderRadius: '1px', overflow: 'hidden',
             }}>
               <div style={{
                 height: '100%', width: `${progress}%`,
-                background: 'linear-gradient(90deg, #f5d480, #d4a017)',
+                background: 'linear-gradient(90deg, #12B886, #0A7D5C)',
                 transition: 'width .4s ease',
               }} />
             </div>
@@ -199,7 +204,7 @@ export default function Devis() {
               {steps[currentStep].options.map((option) => (
                 <button key={option.value} onClick={() => handleAnswer(option)} style={{
                   background: 'var(--bg2)', padding: '28px 24px',
-                  border: '1px solid rgba(212,160,23,.1)',
+                  border: '1px solid rgba(10,125,92,.1)',
                   cursor: 'pointer', textAlign: 'left',
                   transition: 'border-color .2s, background .2s, transform .2s',
                   display: 'flex', alignItems: 'center', gap: '16px',
@@ -210,14 +215,14 @@ export default function Devis() {
                     e.currentTarget.style.transform = 'translateY(-2px)'
                   }}
                   onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = 'rgba(212,160,23,.1)'
+                    e.currentTarget.style.borderColor = 'rgba(10,125,92,.1)'
                     e.currentTarget.style.background = 'var(--bg2)'
                     e.currentTarget.style.transform = 'translateY(0)'
                   }}
                 >
                   <span style={{ fontSize: '28px', flexShrink: 0 }}>{option.icon}</span>
                   <span style={{
-                    fontFamily: "'Cormorant Garamond', serif",
+                    fontFamily: "'Space Grotesk', sans-serif",
                     fontSize: '18px', fontWeight: 600, color: 'var(--white)',
                   }}>{option.label}</span>
                 </button>
@@ -236,19 +241,19 @@ export default function Devis() {
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
             <div style={{ fontSize: '64px', marginBottom: '24px' }}>✦</div>
             <h2 style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: '40px', fontWeight: 300, color: 'var(--gold)', marginBottom: '16px',
             }}>Demande envoyée !</h2>
             <p style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: '18px',
+              fontFamily: "'Space Grotesk', sans-serif", fontSize: '18px',
               color: 'var(--blue-muted)', fontStyle: 'italic', marginBottom: '32px',
             }}>
               Je vous recontacte sous 48h pour discuter de votre projet.
             </p>
             <Link href="/" style={{
-              background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+              background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               color: 'var(--black)', padding: '14px 32px',
-              fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: '14px',
+              fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '14px',
               textDecoration: 'none', display: 'inline-block',
             }}>← Retour à l'accueil</Link>
           </div>
@@ -260,7 +265,7 @@ export default function Devis() {
                 letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px',
               }}>Notre recommandation</div>
               <h2 style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: 'clamp(36px, 6vw, 56px)', fontWeight: 300,
                 color: 'var(--white)', lineHeight: 1.1,
               }}>
@@ -272,17 +277,17 @@ export default function Devis() {
 
             <div style={{
               background: 'var(--bg2)', padding: '40px',
-              border: '1px solid rgba(212,160,23,.25)',
+              border: '1px solid rgba(10,125,92,.25)',
               marginBottom: '32px',
-              boxShadow: '0 0 40px rgba(212,160,23,.08)',
+              boxShadow: '0 0 40px rgba(10,125,92,.08)',
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
-                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '32px', fontWeight: 600, color: 'var(--gold)' }}>{packs[result].name}</div>
-                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '48px', fontWeight: 600, color: 'var(--white)', lineHeight: 1 }}>{packs[result].price}</div>
+                  <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '32px', fontWeight: 600, color: 'var(--gold)' }}>{packs[result].name}</div>
+                  <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '48px', fontWeight: 600, color: 'var(--white)', lineHeight: 1 }}>{packs[result].price}</div>
                 </div>
                 <div style={{
-                  background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                  background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                   color: 'var(--black)', padding: '6px 16px',
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 700,
@@ -291,13 +296,13 @@ export default function Devis() {
 
               <p style={{ fontSize: '14px', color: 'var(--blue-muted)', lineHeight: 1.7, marginBottom: '24px' }}>{packs[result].desc}</p>
 
-              <div style={{ height: '1px', background: 'rgba(212,160,23,.08)', marginBottom: '20px' }} />
+              <div style={{ height: '1px', background: 'rgba(10,125,92,.08)', marginBottom: '20px' }} />
 
               <ul style={{ listStyle: 'none' }}>
                 {packs[result].features.map(f => (
                   <li key={f} style={{
                     fontSize: '13px', color: 'var(--white2)',
-                    padding: '8px 0', borderBottom: '1px solid rgba(212,160,23,.05)',
+                    padding: '8px 0', borderBottom: '1px solid rgba(10,125,92,.05)',
                     display: 'flex', gap: '10px',
                   }}>
                     <span style={{ color: 'var(--gold)', flexShrink: 0 }}>▸</span>{f}
@@ -306,8 +311,8 @@ export default function Devis() {
               </ul>
             </div>
 
-            <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(212,160,23,.08)' }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>
+            <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(10,125,92,.08)' }}>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>
                 Demander ce devis
               </div>
 
@@ -316,16 +321,16 @@ export default function Devis() {
                   <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Nom complet *</label>
                   <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Votre nom" style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                   }} />
                 </div>
                 <div>
                   <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Email *</label>
                   <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="votre@email.com" style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                   }} />
                 </div>
               </div>
@@ -334,17 +339,17 @@ export default function Devis() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Décrivez votre projet (optionnel)</label>
                 <textarea value={message} onChange={e => setMessage(e.target.value)} placeholder="Décrivez votre projet en quelques mots..." rows={4} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px',
+                  background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px',
                   outline: 'none', resize: 'vertical',
                 }} />
               </div>
 
               <button onClick={handleSend} disabled={sending || !name || !email} style={{
                 width: '100%', padding: '14px',
-                background: (!name || !email) ? 'rgba(212,160,23,.3)' : 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                background: (!name || !email) ? 'rgba(10,125,92,.3)' : 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                 color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Inter', sans-serif",
                 border: 'none', cursor: (!name || !email) ? 'not-allowed' : 'pointer',
                 letterSpacing: '1px',
               }}>

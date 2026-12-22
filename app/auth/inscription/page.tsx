@@ -62,16 +62,16 @@ export default function Inscription() {
         width: '100%',
         maxWidth: '440px',
         background: 'var(--bg2)',
-        border: '1px solid rgba(212,160,23,.15)',
+        border: '1px solid rgba(10,125,92,.15)',
         padding: '48px 40px',
       }}>
 
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <div style={{
-            fontFamily: "'Orbitron', sans-serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: '22px', fontWeight: 900, letterSpacing: '3px',
-            background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
+            background: 'linear-gradient(90deg, #0B1B33, #0B1B33, #0B1B33, #0B1B33)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',
           }}>DEVOP</div>
@@ -81,7 +81,7 @@ export default function Inscription() {
             color: 'var(--gold)', marginTop: '2px',
           }}>C · O · M</div>
           <div style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: '14px', color: 'var(--blue-muted)',
             marginTop: '16px', fontStyle: 'italic',
           }}>Créez votre espace client</div>
@@ -89,9 +89,9 @@ export default function Inscription() {
 
         {/* Divider */}
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: '32px' }}>
-          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, transparent, rgba(212,160,23,.3))' }} />
+          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, transparent, rgba(10,125,92,.3))' }} />
           <div style={{ width: '6px', height: '6px', background: 'var(--gold)', transform: 'rotate(45deg)', margin: '0 12px' }} />
-          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, rgba(212,160,23,.3), transparent)' }} />
+          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, rgba(10,125,92,.3), transparent)' }} />
         </div>
 
         {/* Formulaire */}
@@ -112,10 +112,10 @@ export default function Inscription() {
               placeholder="Mandela Thiaw"
               style={{
                 width: '100%', padding: '12px 16px',
-                background: 'rgba(212,160,23,.04)',
-                border: '1px solid rgba(212,160,23,.15)',
+                background: 'rgba(10,125,92,.04)',
+                border: '1px solid rgba(10,125,92,.15)',
                 color: 'var(--white)',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Inter', sans-serif",
                 fontSize: '14px', outline: 'none',
               }}
             />
@@ -135,10 +135,10 @@ export default function Inscription() {
               placeholder="Votre entreprise (optionnel)"
               style={{
                 width: '100%', padding: '12px 16px',
-                background: 'rgba(212,160,23,.04)',
-                border: '1px solid rgba(212,160,23,.15)',
+                background: 'rgba(10,125,92,.04)',
+                border: '1px solid rgba(10,125,92,.15)',
                 color: 'var(--white)',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Inter', sans-serif",
                 fontSize: '14px', outline: 'none',
               }}
             />
@@ -159,10 +159,10 @@ export default function Inscription() {
               placeholder="votre@email.com"
               style={{
                 width: '100%', padding: '12px 16px',
-                background: 'rgba(212,160,23,.04)',
-                border: '1px solid rgba(212,160,23,.15)',
+                background: 'rgba(10,125,92,.04)',
+                border: '1px solid rgba(10,125,92,.15)',
                 color: 'var(--white)',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Inter', sans-serif",
                 fontSize: '14px', outline: 'none',
               }}
             />
@@ -184,10 +184,10 @@ export default function Inscription() {
               minLength={6}
               style={{
                 width: '100%', padding: '12px 16px',
-                background: 'rgba(212,160,23,.04)',
-                border: '1px solid rgba(212,160,23,.15)',
+                background: 'rgba(10,125,92,.04)',
+                border: '1px solid rgba(10,125,92,.15)',
                 color: 'var(--white)',
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "'Inter', sans-serif",
                 fontSize: '14px', outline: 'none',
               }}
             />
@@ -206,9 +206,9 @@ export default function Inscription() {
           {/* Bouton */}
           <button type="submit" disabled={loading} style={{
             width: '100%', padding: '14px',
-            background: loading ? 'rgba(212,160,23,.5)' : 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+            background: loading ? 'rgba(10,125,92,.5)' : 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
             color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "'Inter', sans-serif",
             border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
             letterSpacing: '1px',
           }}>

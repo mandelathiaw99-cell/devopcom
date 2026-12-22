@@ -59,8 +59,8 @@ export default function Hero() {
         style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
           background: `
-            radial-gradient(ellipse 60% 50% at 80% 20%, rgba(212,160,23,.08) 0%, transparent 60%),
-            radial-gradient(ellipse 40% 60% at 10% 80%, rgba(124,58,237,.06) 0%, transparent 55%),
+            radial-gradient(ellipse 60% 50% at 80% 20%, rgba(10,125,92,.08) 0%, transparent 60%),
+            radial-gradient(ellipse 40% 60% at 10% 80%, rgba(11,27,51,.06) 0%, transparent 55%),
             radial-gradient(ellipse 30% 30% at 50% 50%, rgba(6,182,212,.04) 0%, transparent 50%)
           `,
         }} />
@@ -69,8 +69,8 @@ export default function Hero() {
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none', opacity: .4,
         backgroundImage: `
-          linear-gradient(rgba(212,160,23,.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(212,160,23,.04) 1px, transparent 1px)
+          linear-gradient(rgba(10,125,92,.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(10,125,92,.04) 1px, transparent 1px)
         `,
         backgroundSize: '56px 56px',
         maskImage: 'radial-gradient(ellipse 80% 80% at 50% 40%, black 20%, transparent 100%)',
@@ -85,8 +85,8 @@ export default function Hero() {
         style={{
           position: 'absolute', top: '88px', left: '56px',
           width: '80px', height: '80px',
-          borderLeft: '1px solid rgba(212,160,23,.15)',
-          borderTop: '1px solid rgba(212,160,23,.15)',
+          borderLeft: '1px solid rgba(10,125,92,.15)',
+          borderTop: '1px solid rgba(10,125,92,.15)',
           pointerEvents: 'none',
         }} />
       <motion.div
@@ -97,8 +97,8 @@ export default function Hero() {
         style={{
           position: 'absolute', bottom: '80px', right: '56px',
           width: '80px', height: '80px',
-          borderRight: '1px solid rgba(212,160,23,.15)',
-          borderBottom: '1px solid rgba(212,160,23,.15)',
+          borderRight: '1px solid rgba(10,125,92,.15)',
+          borderBottom: '1px solid rgba(10,125,92,.15)',
           pointerEvents: 'none',
         }} />
 
@@ -114,7 +114,7 @@ export default function Hero() {
           custom={0} variants={fadeUp} initial="hidden" animate="visible"
           style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}
         >
-          <div style={{ width: '36px', height: '1px', background: 'linear-gradient(90deg, #f5d480, #d4a017)', flexShrink: 0 }} />
+          <div style={{ width: '36px', height: '1px', background: 'linear-gradient(90deg, #12B886, #0A7D5C)', flexShrink: 0 }} />
           <span style={{
             fontFamily: "'JetBrains Mono', monospace",
             fontSize: 'clamp(7px, 1.5vw, 9px)', letterSpacing: '2px', textTransform: 'uppercase',
@@ -131,7 +131,7 @@ export default function Hero() {
         <motion.h1
           custom={1} variants={fadeUp} initial="hidden" animate="visible"
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(56px, 12vw, 160px)',
             fontWeight: 300, lineHeight: .88, letterSpacing: '-2px', marginBottom: 0,
           }}
@@ -146,25 +146,25 @@ export default function Hero() {
           custom={2} variants={fadeUp} initial="hidden" animate="visible"
           style={{ display: 'flex', alignItems: 'center', margin: '24px 0 20px' }}
         >
-          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, transparent, #b8903f, #d4a017)' }} />
+          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, transparent, #b8903f, #0A7D5C)' }} />
           <motion.div
             animate={{ rotate: [45, 90, 45] }}
             transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             style={{
               width: '8px', height: '8px',
-              background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+              background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               transform: 'rotate(45deg)',
-              boxShadow: '0 0 10px rgba(212,160,23,.3)',
+              boxShadow: '0 0 10px rgba(10,125,92,.3)',
               flexShrink: 0, margin: '0 2px',
             }}
           />
-          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, #d4a017, #b8903f, transparent)' }} />
+          <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, #0A7D5C, #b8903f, transparent)' }} />
         </motion.div>
 
         {/* Description + CTA */}
         <motion.div custom={3} variants={fadeUp} initial="hidden" animate="visible">
           <p style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(16px, 2.5vw, 20px)', fontWeight: 400, lineHeight: 1.7,
             color: 'var(--blue-muted)', fontStyle: 'italic', marginBottom: '24px',
           }}>
@@ -177,9 +177,9 @@ export default function Hero() {
 
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
             {[
-              { href: '#packs', label: 'Voir les offres →', bg: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)', color: 'var(--black)', shadow: 'rgba(212,160,23,.3)' },
-              { href: '/devis', label: 'Devis gratuit →', bg: 'linear-gradient(135deg, #f953c6, #7c3aed, #2563eb)', color: 'var(--white)', shadow: 'rgba(124,58,237,.3)' },
-              { href: '#services', label: 'Nos services →', bg: 'linear-gradient(135deg, #06b6d4, #0284c7, #1d4ed8)', color: 'var(--white)', shadow: 'rgba(6,182,212,.3)' },
+              { href: '#packs', label: 'Voir les offres →', bg: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)', color: 'var(--black)', shadow: 'rgba(10,125,92,.3)' },
+              { href: '/devis', label: 'Devis gratuit →', bg: 'linear-gradient(135deg, #0B1B33, #0B1B33, #0B1B33)', color: 'var(--white)', shadow: 'rgba(11,27,51,.3)' },
+              { href: '#services', label: 'Nos services →', bg: 'linear-gradient(135deg, #0B1B33, #0284c7, #1d4ed8)', color: 'var(--white)', shadow: 'rgba(6,182,212,.3)' },
             ].map((btn, i) => (
               <motion.div
                 key={btn.href}
@@ -190,7 +190,7 @@ export default function Hero() {
                 whileTap={{ scale: 0.97 }}
               >
                 <Link href={btn.href} style={{
-                  fontFamily: "'Outfit', sans-serif",
+                  fontFamily: "'Inter', sans-serif",
                   fontWeight: 600, fontSize: 'clamp(12px, 2vw, 14px)',
                   color: btn.color, textDecoration: 'none',
                   padding: 'clamp(12px, 2vw, 17px) clamp(24px, 4vw, 40px)',
@@ -209,7 +209,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.2, duration: 0.8 }}
-        style={{ display: 'flex', borderTop: '1px solid rgba(212,160,23,.08)', overflowX: 'auto' }}
+        style={{ display: 'flex', borderTop: '1px solid rgba(10,125,92,.08)', overflowX: 'auto' }}
       >
         {[
           { n: counts.projets + '+', l: 'Projets livrés' },
@@ -225,12 +225,12 @@ export default function Hero() {
             transition={{ delay: 1.4 + i * 0.1 }}
             style={{
               flex: '1 0 auto', padding: 'clamp(16px, 3vw, 26px) clamp(16px, 3vw, 32px)',
-              borderRight: '1px solid rgba(212,160,23,.08)',
+              borderRight: '1px solid rgba(10,125,92,.08)',
               background: 'var(--bg)', minWidth: '80px',
             }}
           >
             <div style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 600,
               color: 'var(--gold)', lineHeight: 1,
             }}>{stat.n}</div>

@@ -168,17 +168,17 @@ export default function ClientDetail() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'en_cours': case 'pending': return '#d4a017'
+      case 'en_cours': case 'pending': return '#0A7D5C'
       case 'livre': case 'paid': return '#22c55e'
-      case 'revision': return '#f953c6'
+      case 'revision': return '#0B1B33'
       case 'overdue': return '#ef4444'
-      default: return '#8a9ab5'
+      default: return '#4A5568'
     }
   }
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
+      <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
     </div>
   )
 
@@ -188,14 +188,14 @@ export default function ClientDetail() {
       {/* Sidebar */}
       <div style={{
         width: '220px', background: 'var(--bg2)',
-        borderRight: '1px solid rgba(212,160,23,.08)',
+        borderRight: '1px solid rgba(10,125,92,.08)',
         display: 'flex', flexDirection: 'column',
         position: 'fixed', top: 0, left: 0, bottom: 0,
       }}>
-        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(10,125,92,.08)' }}>
           <div style={{
-            fontFamily: "'Orbitron', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
-            background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
+            fontFamily: "'Space Grotesk', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
+            background: 'linear-gradient(90deg, #0B1B33, #0B1B33, #0B1B33, #0B1B33)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1,
           }}>DEVOP</div>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '7px', letterSpacing: '4px', color: 'var(--gold)', textTransform: 'uppercase', opacity: .7 }}>C · O · M · ADMIN</div>
@@ -213,23 +213,23 @@ export default function ClientDetail() {
               color: item.href === '/admin/clients' ? 'var(--gold)' : 'rgba(138,154,181,.6)',
               textDecoration: 'none',
               borderLeft: item.href === '/admin/clients' ? '2px solid var(--gold)' : '2px solid transparent',
-              background: item.href === '/admin/clients' ? 'rgba(212,160,23,.04)' : 'transparent',
+              background: item.href === '/admin/clients' ? 'rgba(10,125,92,.04)' : 'transparent',
             }}>{item.label}</Link>
           ))}
         </nav>
-        <div style={{ padding: '20px', borderTop: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '20px', borderTop: '1px solid rgba(10,125,92,.08)' }}>
           <Link href="/" style={{
             display: 'block', textAlign: 'center', padding: '8px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px',
             letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', textDecoration: 'none',
-            border: '1px solid rgba(212,160,23,.15)', marginBottom: '8px',
+            border: '1px solid rgba(10,125,92,.15)', marginBottom: '8px',
           }}>← Site public</Link>
           <button onClick={async () => { await supabase.auth.signOut(); router.push('/') }} style={{
             width: '100%', padding: '10px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', background: 'transparent',
-            border: '1px solid rgba(212,160,23,.15)', cursor: 'pointer',
+            border: '1px solid rgba(10,125,92,.15)', cursor: 'pointer',
           }}>Déconnexion</button>
         </div>
       </div>
@@ -247,7 +247,7 @@ export default function ClientDetail() {
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
             <div>
-              <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '40px', fontWeight: 600, color: 'var(--white)', lineHeight: 1 }}>
+              <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '40px', fontWeight: 600, color: 'var(--white)', lineHeight: 1 }}>
                 {client?.full_name}
               </h1>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: 'var(--blue-muted)', marginTop: '4px' }}>
@@ -258,19 +258,19 @@ export default function ClientDetail() {
             <div style={{ display: 'flex', gap: '10px' }}>
               <button onClick={() => setShowProjectForm(!showProjectForm)} style={{
                 padding: '10px 20px',
-                background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                 color: 'var(--black)', fontWeight: 600, fontSize: '12px',
-                fontFamily: "'Outfit', sans-serif", border: 'none', cursor: 'pointer',
+                fontFamily: "'Inter', sans-serif", border: 'none', cursor: 'pointer',
               }}>+ Projet</button>
               <button onClick={() => setShowInvoiceForm(!showInvoiceForm)} style={{
                 padding: '10px 20px',
-                background: 'rgba(212,160,23,.1)', color: 'var(--gold)', fontSize: '12px',
-                fontFamily: "'Outfit', sans-serif", border: '1px solid rgba(212,160,23,.25)', cursor: 'pointer',
+                background: 'rgba(10,125,92,.1)', color: 'var(--gold)', fontSize: '12px',
+                fontFamily: "'Inter', sans-serif", border: '1px solid rgba(10,125,92,.25)', cursor: 'pointer',
               }}>+ Facture</button>
               <a href={`mailto:${client?.email}`} style={{
                 padding: '10px 20px',
                 background: 'transparent', color: 'var(--blue-muted)', fontSize: '12px',
-                fontFamily: "'Outfit', sans-serif", border: '1px solid rgba(212,160,23,.15)',
+                fontFamily: "'Inter', sans-serif", border: '1px solid rgba(10,125,92,.15)',
                 textDecoration: 'none', display: 'inline-block',
               }}>✉ Email</a>
             </div>
@@ -289,16 +289,16 @@ export default function ClientDetail() {
 
         {/* Formulaire nouveau projet */}
         {showProjectForm && (
-          <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(212,160,23,.2)', marginBottom: '24px' }}>
-            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>Nouveau projet</div>
+          <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(10,125,92,.2)', marginBottom: '24px' }}>
+            <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>Nouveau projet</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
               <div>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Nom *</label>
-                <input type="text" value={projectName} onChange={e => setProjectName(e.target.value)} placeholder="Nom du projet" style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)', color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none' }} />
+                <input type="text" value={projectName} onChange={e => setProjectName(e.target.value)} placeholder="Nom du projet" style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)', color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none' }} />
               </div>
               <div>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Statut</label>
-                <select value={projectStatus} onChange={e => setProjectStatus(e.target.value)} style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)', color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none' }}>
+                <select value={projectStatus} onChange={e => setProjectStatus(e.target.value)} style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)', color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none' }}>
                   <option value="en_cours">En cours</option>
                   <option value="revision">En révision</option>
                   <option value="livre">Livré</option>
@@ -306,49 +306,49 @@ export default function ClientDetail() {
               </div>
               <div>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Budget (€)</label>
-                <input type="number" value={projectBudget} onChange={e => setProjectBudget(e.target.value)} placeholder="1500" style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)', color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none' }} />
+                <input type="number" value={projectBudget} onChange={e => setProjectBudget(e.target.value)} placeholder="1500" style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)', color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none' }} />
               </div>
               <div>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Livraison</label>
-                <input type="date" value={projectDeadline} onChange={e => setProjectDeadline(e.target.value)} style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)', color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none' }} />
+                <input type="date" value={projectDeadline} onChange={e => setProjectDeadline(e.target.value)} style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)', color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none' }} />
               </div>
               <div style={{ gridColumn: 'span 2' }}>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Description</label>
-                <textarea value={projectDesc} onChange={e => setProjectDesc(e.target.value)} placeholder="Description du projet..." rows={2} style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)', color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none', resize: 'vertical' }} />
+                <textarea value={projectDesc} onChange={e => setProjectDesc(e.target.value)} placeholder="Description du projet..." rows={2} style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)', color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none', resize: 'vertical' }} />
               </div>
               <div style={{ gridColumn: 'span 2' }}>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Avancement : {projectProgress}%</label>
-                <input type="range" min="0" max="100" value={projectProgress} onChange={e => setProjectProgress(Number(e.target.value))} style={{ width: '100%', accentColor: '#d4a017' }} />
+                <input type="range" min="0" max="100" value={projectProgress} onChange={e => setProjectProgress(Number(e.target.value))} style={{ width: '100%', accentColor: '#0A7D5C' }} />
               </div>
             </div>
             <button onClick={handleCreateProject} disabled={saving} style={{
               marginTop: '20px', padding: '12px 32px',
-              background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+              background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-              fontFamily: "'Outfit', sans-serif", border: 'none', cursor: 'pointer',
+              fontFamily: "'Inter', sans-serif", border: 'none', cursor: 'pointer',
             }}>{saving ? 'Création...' : 'Créer le projet →'}</button>
           </div>
         )}
 
         {/* Formulaire nouvelle facture */}
         {showInvoiceForm && (
-          <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(212,160,23,.2)', marginBottom: '24px' }}>
-            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>Nouvelle facture</div>
+          <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(10,125,92,.2)', marginBottom: '24px' }}>
+            <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>Nouvelle facture</div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Montant (€) *</label>
-                <input type="number" value={invoiceAmount} onChange={e => setInvoiceAmount(e.target.value)} placeholder="1500" style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)', color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none' }} />
+                <input type="number" value={invoiceAmount} onChange={e => setInvoiceAmount(e.target.value)} placeholder="1500" style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)', color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none' }} />
               </div>
               <div>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Échéance</label>
-                <input type="date" value={invoiceDueDate} onChange={e => setInvoiceDueDate(e.target.value)} style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)', color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none' }} />
+                <input type="date" value={invoiceDueDate} onChange={e => setInvoiceDueDate(e.target.value)} style={{ width: '100%', padding: '12px 16px', background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)', color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none' }} />
               </div>
             </div>
             <button onClick={handleCreateInvoice} disabled={saving} style={{
               marginTop: '20px', padding: '12px 32px',
-              background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+              background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-              fontFamily: "'Outfit', sans-serif", border: 'none', cursor: 'pointer',
+              fontFamily: "'Inter', sans-serif", border: 'none', cursor: 'pointer',
             }}>{saving ? 'Création...' : 'Créer la facture →'}</button>
           </div>
         )}
@@ -360,15 +360,15 @@ export default function ClientDetail() {
           </div>
 
           {projects.length === 0 ? (
-            <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(212,160,23,.08)', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>Aucun projet — cliquez sur "+ Projet" pour en créer un</div>
+            <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(10,125,92,.08)', textAlign: 'center' }}>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>Aucun projet — cliquez sur "+ Projet" pour en créer un</div>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {projects.map(project => (
                 <div key={project.id} style={{
                   background: 'var(--bg2)', padding: '24px',
-                  border: '1px solid rgba(212,160,23,.08)',
+                  border: '1px solid rgba(10,125,92,.08)',
                   borderLeft: `3px solid ${getStatusColor(project.status)}`,
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', marginBottom: '16px' }}>
@@ -376,7 +376,7 @@ export default function ClientDetail() {
                       <div style={{ fontSize: '16px', fontWeight: 500, color: 'var(--white)', marginBottom: '4px' }}>{project.name}</div>
                       <div style={{ fontSize: '12px', color: 'var(--blue-muted)' }}>{project.description}</div>
                     </div>
-                    <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)' }}>
+                    <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)' }}>
                       {project.budget ? project.budget + '€' : '—'}
                     </div>
                   </div>
@@ -389,7 +389,7 @@ export default function ClientDetail() {
                     <input
                       type="range" min="0" max="100" value={project.progress}
                       onChange={e => handleUpdateProject(project.id, project.status, Number(e.target.value))}
-                      style={{ width: '100%', accentColor: '#d4a017' }}
+                      style={{ width: '100%', accentColor: '#0A7D5C' }}
                     />
                   </div>
 
@@ -398,7 +398,7 @@ export default function ClientDetail() {
                       <button key={s} onClick={() => handleUpdateProject(project.id, s, project.progress)} style={{
                         padding: '6px 14px',
                         background: project.status === s ? `${getStatusColor(s)}22` : 'transparent',
-                        border: `1px solid ${project.status === s ? getStatusColor(s) : 'rgba(212,160,23,.15)'}`,
+                        border: `1px solid ${project.status === s ? getStatusColor(s) : 'rgba(10,125,92,.15)'}`,
                         color: project.status === s ? getStatusColor(s) : 'var(--blue-muted)',
                         fontFamily: "'JetBrains Mono', monospace", fontSize: '8px',
                         letterSpacing: '1px', textTransform: 'uppercase', cursor: 'pointer',
@@ -418,12 +418,12 @@ export default function ClientDetail() {
           </div>
 
           {invoices.length === 0 ? (
-            <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(212,160,23,.08)', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>Aucune facture — cliquez sur "+ Facture" pour en créer une</div>
+            <div style={{ background: 'var(--bg2)', padding: '32px', border: '1px solid rgba(10,125,92,.08)', textAlign: 'center' }}>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>Aucune facture — cliquez sur "+ Facture" pour en créer une</div>
             </div>
           ) : (
-            <div style={{ background: 'var(--bg2)', border: '1px solid rgba(212,160,23,.08)', overflow: 'hidden' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', padding: '14px 24px', borderBottom: '1px solid rgba(212,160,23,.08)', background: 'rgba(212,160,23,.04)' }}>
+            <div style={{ background: 'var(--bg2)', border: '1px solid rgba(10,125,92,.08)', overflow: 'hidden' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', padding: '14px 24px', borderBottom: '1px solid rgba(10,125,92,.08)', background: 'rgba(10,125,92,.04)' }}>
                 {['Numéro', 'Montant', 'Échéance', 'Statut'].map(h => (
                   <div key={h} style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', opacity: .7 }}>{h}</div>
                 ))}
@@ -432,11 +432,11 @@ export default function ClientDetail() {
                 <div key={invoice.id} style={{
                   display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr',
                   padding: '16px 24px',
-                  borderBottom: i < invoices.length - 1 ? '1px solid rgba(212,160,23,.05)' : 'none',
+                  borderBottom: i < invoices.length - 1 ? '1px solid rgba(10,125,92,.05)' : 'none',
                   alignItems: 'center',
                 }}>
                   <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: 'var(--blue-muted)' }}>#{invoice.id.slice(0, 8).toUpperCase()}</div>
-                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '20px', fontWeight: 600, color: 'var(--white)' }}>{invoice.amount}€</div>
+                  <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '20px', fontWeight: 600, color: 'var(--white)' }}>{invoice.amount}€</div>
                   <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: 'var(--blue-muted)' }}>
                     {invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('fr-FR') : '—'}
                   </div>
@@ -457,7 +457,7 @@ export default function ClientDetail() {
         </div>
 
         {/* Documents */}
-        <div style={{ background: 'var(--bg2)', padding: '24px', border: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ background: 'var(--bg2)', padding: '24px', border: '1px solid rgba(10,125,92,.08)' }}>
           <DocumentUpload
             clientId={clientId}
             documents={documents}

@@ -99,7 +99,7 @@ export default function Onboarding() {
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
+      <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
     </div>
   )
 
@@ -115,7 +115,7 @@ export default function Onboarding() {
               <div key={step.id} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <motion.div
                   animate={{
-                    background: i <= currentStep ? 'linear-gradient(135deg, #f5d480, #d4a017)' : 'rgba(212,160,23,.1)',
+                    background: i <= currentStep ? 'linear-gradient(135deg, #12B886, #0A7D5C)' : 'rgba(10,125,92,.1)',
                     scale: i === currentStep ? 1.2 : 1,
                   }}
                   style={{
@@ -128,7 +128,7 @@ export default function Onboarding() {
                 {i < steps.length - 1 && (
                   <div style={{
                     height: '1px', width: '60px',
-                    background: i < currentStep ? 'var(--gold)' : 'rgba(212,160,23,.15)',
+                    background: i < currentStep ? 'var(--gold)' : 'rgba(10,125,92,.15)',
                   }} />
                 )}
               </div>
@@ -145,14 +145,14 @@ export default function Onboarding() {
           transition={{ duration: 0.4 }}
           style={{
             background: 'var(--bg2)', padding: '48px 40px',
-            border: '1px solid rgba(212,160,23,.15)',
+            border: '1px solid rgba(10,125,92,.15)',
           }}
         >
           {/* Logo */}
           <div style={{ textAlign: 'center', marginBottom: '32px' }}>
             <div style={{
-              fontFamily: "'Orbitron', sans-serif", fontSize: '18px', fontWeight: 900, letterSpacing: '3px',
-              background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
+              fontFamily: "'Space Grotesk', sans-serif", fontSize: '18px', fontWeight: 900, letterSpacing: '3px',
+              background: 'linear-gradient(90deg, #0B1B33, #0B1B33, #0B1B33, #0B1B33)',
               WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
             }}>DEVOP</div>
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '7px', letterSpacing: '5px', color: 'var(--gold)', textTransform: 'uppercase' }}>C · O · M</div>
@@ -161,10 +161,10 @@ export default function Onboarding() {
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>
             Étape {currentStep + 1} sur {steps.length}
           </div>
-          <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '32px', fontWeight: 600, color: 'var(--white)', marginBottom: '8px' }}>
+          <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '32px', fontWeight: 600, color: 'var(--white)', marginBottom: '8px' }}>
             {steps[currentStep].title}
           </h2>
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic', marginBottom: '32px' }}>
+          <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic', marginBottom: '32px' }}>
             {steps[currentStep].subtitle}
           </p>
 
@@ -180,8 +180,8 @@ export default function Onboarding() {
                   placeholder="Nom de votre structure"
                   style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                   }}
                 />
               </div>
@@ -194,16 +194,16 @@ export default function Onboarding() {
                   placeholder="+33 6 00 00 00 00"
                   style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                   }}
                 />
               </div>
               <button onClick={handleNext} style={{
                 width: '100%', padding: '14px',
-                background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                 color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-                fontFamily: "'Outfit', sans-serif", border: 'none', cursor: 'pointer',
+                fontFamily: "'Inter', sans-serif", border: 'none', cursor: 'pointer',
               }}>Continuer →</button>
             </div>
           )}
@@ -220,8 +220,8 @@ export default function Onboarding() {
                   placeholder="Mon site vitrine"
                   style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                   }}
                 />
               </div>
@@ -231,8 +231,8 @@ export default function Onboarding() {
                 </label>
                 <select value={projectType} onChange={e => setProjectType(e.target.value)} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }}>
                   <option value="">Sélectionner...</option>
                   <option value="vitrine">Site vitrine</option>
@@ -252,8 +252,8 @@ export default function Onboarding() {
                   rows={3}
                   style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px',
                     outline: 'none', resize: 'vertical',
                   }}
                 />
@@ -262,13 +262,13 @@ export default function Onboarding() {
                 <button onClick={() => setCurrentStep(0)} style={{
                   flex: 1, padding: '14px',
                   background: 'transparent', color: 'var(--blue-muted)', fontSize: '13px',
-                  fontFamily: "'Outfit', sans-serif", border: '1px solid rgba(212,160,23,.15)', cursor: 'pointer',
+                  fontFamily: "'Inter', sans-serif", border: '1px solid rgba(10,125,92,.15)', cursor: 'pointer',
                 }}>← Retour</button>
                 <button onClick={handleNext} disabled={!projectName} style={{
                   flex: 2, padding: '14px',
-                  background: !projectName ? 'rgba(212,160,23,.3)' : 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                  background: !projectName ? 'rgba(10,125,92,.3)' : 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                   color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-                  fontFamily: "'Outfit', sans-serif", border: 'none', cursor: !projectName ? 'not-allowed' : 'pointer',
+                  fontFamily: "'Inter', sans-serif", border: 'none', cursor: !projectName ? 'not-allowed' : 'pointer',
                 }}>Continuer →</button>
               </div>
             </div>
@@ -283,8 +283,8 @@ export default function Onboarding() {
                 </label>
                 <select value={budget} onChange={e => setBudget(e.target.value)} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }}>
                   <option value="">Sélectionner...</option>
                   <option value="500">Moins de 500€</option>
@@ -301,8 +301,8 @@ export default function Onboarding() {
                   type="date" value={deadline} onChange={e => setDeadline(e.target.value)}
                   style={{
                     width: '100%', padding: '12px 16px',
-                    background: 'rgba(212,160,23,.04)', border: '1px solid rgba(212,160,23,.15)',
-                    color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                    background: 'rgba(10,125,92,.04)', border: '1px solid rgba(10,125,92,.15)',
+                    color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                   }}
                 />
               </div>
@@ -310,13 +310,13 @@ export default function Onboarding() {
                 <button onClick={() => setCurrentStep(1)} style={{
                   flex: 1, padding: '14px',
                   background: 'transparent', color: 'var(--blue-muted)', fontSize: '13px',
-                  fontFamily: "'Outfit', sans-serif", border: '1px solid rgba(212,160,23,.15)', cursor: 'pointer',
+                  fontFamily: "'Inter', sans-serif", border: '1px solid rgba(10,125,92,.15)', cursor: 'pointer',
                 }}>← Retour</button>
                 <button onClick={handleFinish} disabled={saving} style={{
                   flex: 2, padding: '14px',
-                  background: saving ? 'rgba(212,160,23,.5)' : 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                  background: saving ? 'rgba(10,125,92,.5)' : 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                   color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-                  fontFamily: "'Outfit', sans-serif", border: 'none', cursor: saving ? 'not-allowed' : 'pointer',
+                  fontFamily: "'Inter', sans-serif", border: 'none', cursor: saving ? 'not-allowed' : 'pointer',
                 }}>{saving ? 'Création...' : 'Lancer mon projet →'}</button>
               </div>
             </div>
@@ -332,16 +332,16 @@ export default function Onboarding() {
                 style={{ fontSize: '64px', marginBottom: '24px' }}
               >🎉</motion.div>
               <p style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: '18px', color: 'var(--blue-muted)', fontStyle: 'italic', marginBottom: '32px', lineHeight: 1.7,
               }}>
                 Votre projet <strong style={{ color: 'var(--white)' }}>{projectName}</strong> a été créé. Je vous contacte sous 48h pour démarrer.
               </p>
               <button onClick={() => router.push('/dashboard')} style={{
                 width: '100%', padding: '14px',
-                background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                 color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-                fontFamily: "'Outfit', sans-serif", border: 'none', cursor: 'pointer',
+                fontFamily: "'Inter', sans-serif", border: 'none', cursor: 'pointer',
               }}>Accéder à mon dashboard →</button>
             </div>
           )}

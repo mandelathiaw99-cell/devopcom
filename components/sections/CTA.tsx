@@ -8,7 +8,7 @@ export default function CTA() {
     <section style={{
       padding: '112px 56px',
       background: 'var(--bg)',
-      borderTop: '1px solid rgba(212,160,23,.08)',
+      borderTop: '1px solid rgba(10,125,92,.08)',
       position: 'relative',
       overflow: 'hidden',
     }}>
@@ -25,7 +25,7 @@ export default function CTA() {
           top: '50%', left: '50%',
           transform: 'translate(-50%, -50%)',
           width: '600px', height: '300px',
-          background: 'radial-gradient(ellipse, rgba(212,160,23,.06) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse, rgba(10,125,92,.06) 0%, transparent 70%)',
           pointerEvents: 'none',
         }}
       />
@@ -54,7 +54,7 @@ export default function CTA() {
           }}>On démarre ?</div>
 
           <h2 style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(44px, 7vw, 96px)', fontWeight: 300,
             lineHeight: .88, letterSpacing: '-2px', color: 'var(--white)',
             marginBottom: '24px',
@@ -64,7 +64,7 @@ export default function CTA() {
           </h2>
 
           <p style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(16px, 2vw, 20px)', color: 'var(--blue-muted)',
             fontStyle: 'italic', lineHeight: 1.7, marginBottom: '48px',
             maxWidth: '500px', margin: '0 auto 48px',
@@ -82,15 +82,15 @@ export default function CTA() {
           style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}
         >
           <motion.div
-            whileHover={{ scale: 1.05, boxShadow: '0 20px 60px rgba(212,160,23,.25)' }}
+            whileHover={{ scale: 1.05, boxShadow: '0 20px 60px rgba(10,125,92,.25)' }}
             whileTap={{ scale: 0.97 }}
           >
             <Link href="/devis" style={{
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "'Inter', sans-serif",
               fontWeight: 600, fontSize: '14px',
               color: 'var(--black)', textDecoration: 'none',
               padding: '18px 48px',
-              background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+              background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               clipPath: 'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))',
               display: 'inline-block',
             }}>
@@ -99,7 +99,7 @@ export default function CTA() {
           </motion.div>
 
           <motion.div
-            whileHover={{ scale: 1.05, borderColor: 'rgba(212,160,23,.5)' }}
+            whileHover={{ scale: 1.05, borderColor: 'rgba(10,125,92,.5)' }}
             whileTap={{ scale: 0.97 }}
           >
             <Link href="#packs" style={{
@@ -107,7 +107,7 @@ export default function CTA() {
               fontSize: '10px', letterSpacing: '2px', textTransform: 'uppercase',
               color: 'var(--gold)', textDecoration: 'none',
               padding: '18px 32px',
-              border: '1px solid rgba(212,160,23,.25)',
+              border: '1px solid rgba(10,125,92,.25)',
               display: 'inline-block',
             }}>
               Voir les tarifs

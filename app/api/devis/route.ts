@@ -1,69 +1,51 @@
-import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
+import { ADMIN_EMAIL, FROM, clip, getResend, isEmail, layout, oneLine, tooMany } from '@/lib/mail'
 
 export async function POST(request: Request) {
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY)
-    const { name, email, message, pack, answers } = await request.json()
+    if (tooMany(request)) {
+      return NextResponse.json({ error: 'Trop de demandes envoyées. Réessayez dans quelques minutes.' }, { status: 429 })
+    }
 
-    await resend.emails.send({
-      from: 'DevopCom <onboarding@resend.dev>',
-      to: 'mandelathiaw99@gmail.com',
-      subject: `🔥 Nouveau devis — Pack ${pack} — ${name}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <div style="background: #0a1220; padding: 32px; border-bottom: 3px solid #d4a017;">
-            <h1 style="color: #d4a017; font-size: 24px; margin: 0;">DevopCom — Nouveau devis</h1>
-          </div>
-          <div style="background: #f5f5f5; padding: 32px;">
-            <h2 style="color: #1a1610; font-size: 20px;">Pack recommandé : ${pack}</h2>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Nom</td>
-                <td style="padding: 10px; color: #1a1610;">${name}</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Email client</td>
-                <td style="padding: 10px; color: #1a1610;">${email}</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Type projet</td>
-                <td style="padding: 10px; color: #1a1610;">${answers?.type || '—'}</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Budget</td>
-                <td style="padding: 10px; color: #1a1610;">${answers?.budget || '—'}</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Délai</td>
-                <td style="padding: 10px; color: #1a1610;">${answers?.delai || '—'}</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Services</td>
-                <td style="padding: 10px; color: #1a1610;">${answers?.services || '—'}</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Structure</td>
-                <td style="padding: 10px; color: #1a1610;">${answers?.structure || '—'}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px; font-weight: bold; color: #666;">Message</td>
-                <td style="padding: 10px; color: #1a1610;">${message || '—'}</td>
-              </tr>
-            </table>
-            <div style="margin-top: 24px; padding: 16px; background: #d4a017; text-align: center;">
-              <a href="mailto:${email}" style="color: #000; font-weight: bold; text-decoration: none; font-size: 16px;">
-                Répondre à ${name} →
-              </a>
-            </div>
-          </div>
-        </div>
-      `,
+    const body = await request.json().catch(() => null)
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json({ error: 'Requête invalide' }, { status: 400 })
+    }
+
+    // Champ piège invisible : un humain ne le remplit jamais.
+    if (body.website) return NextResponse.json({ success: true })
+
+    const name = oneLine(body.name, 80)
+    const email = String(body.email ?? '').trim()
+    const message = clip(body.message, 5000)
+    const pack = oneLine(body.pack, 40)
+    const a = (body.answers && typeof body.answers === 'object') ? body.answers : {}
+    const answer = (k: string) => Array.isArray(a[k]) ? a[k].map((x: unknown) => oneLine(x, 80)).join(', ') : oneLine(a[k], 200)
+
+    if (!name || !isEmail(email)) {
+      return NextResponse.json({ error: 'Nom et email valide obligatoires.' }, { status: 400 })
+    }
+
+    await getResend().emails.send({
+      from: FROM,
+      to: ADMIN_EMAIL,
+      replyTo: email,
+      subject: `Nouveau devis : pack ${pack || '?'} (${name})`,
+      html: layout(`DevopCom · Nouveau devis (pack ${pack || '?'})`, [
+        ['Nom', name],
+        ['Email', email],
+        ['Type de projet', answer('type')],
+        ['Budget', answer('budget')],
+        ['Délai', answer('delai')],
+        ['Services', answer('services')],
+        ['Structure', answer('structure')],
+        ['Message', message],
+      ], email),
     })
 
     return NextResponse.json({ success: true })
   } catch (error) {
-    console.error('Resend error:', error)
-    return NextResponse.json({ error: 'Erreur envoi email' }, { status: 500 })
+    console.error('Devis error:', error)
+    return NextResponse.json({ error: "Erreur lors de l'envoi" }, { status: 500 })
   }
 }

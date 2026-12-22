@@ -93,16 +93,16 @@ export default function AdminProjets() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'en_cours': return '#d4a017'
+      case 'en_cours': return '#0A7D5C'
       case 'livre': return '#22c55e'
-      case 'revision': return '#f953c6'
-      default: return '#8a9ab5'
+      case 'revision': return '#0B1B33'
+      default: return '#4A5568'
     }
   }
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
+      <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
     </div>
   )
 
@@ -112,14 +112,14 @@ export default function AdminProjets() {
       {/* Sidebar */}
       <div style={{
         width: '220px', background: 'var(--bg2)',
-        borderRight: '1px solid rgba(212,160,23,.08)',
+        borderRight: '1px solid rgba(10,125,92,.08)',
         display: 'flex', flexDirection: 'column',
         position: 'fixed', top: 0, left: 0, bottom: 0,
       }}>
-        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(10,125,92,.08)' }}>
           <div style={{
-            fontFamily: "'Orbitron', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
-            background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
+            fontFamily: "'Space Grotesk', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
+            background: 'linear-gradient(90deg, #0B1B33, #0B1B33, #0B1B33, #0B1B33)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1,
           }}>DEVOP</div>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '7px', letterSpacing: '4px', color: 'var(--gold)', textTransform: 'uppercase', opacity: .7 }}>C · O · M · ADMIN</div>
@@ -137,23 +137,23 @@ export default function AdminProjets() {
               color: item.href === '/admin/projets' ? 'var(--gold)' : 'rgba(138,154,181,.6)',
               textDecoration: 'none',
               borderLeft: item.href === '/admin/projets' ? '2px solid var(--gold)' : '2px solid transparent',
-              background: item.href === '/admin/projets' ? 'rgba(212,160,23,.04)' : 'transparent',
+              background: item.href === '/admin/projets' ? 'rgba(10,125,92,.04)' : 'transparent',
             }}>{item.label}</Link>
           ))}
         </nav>
-        <div style={{ padding: '20px', borderTop: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '20px', borderTop: '1px solid rgba(10,125,92,.08)' }}>
           <Link href="/" style={{
             display: 'block', textAlign: 'center', padding: '8px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px',
             letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', textDecoration: 'none',
-            border: '1px solid rgba(212,160,23,.15)', marginBottom: '8px',
+            border: '1px solid rgba(10,125,92,.15)', marginBottom: '8px',
           }}>← Site public</Link>
           <button onClick={async () => { await supabase.auth.signOut(); router.push('/') }} style={{
             width: '100%', padding: '10px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', background: 'transparent',
-            border: '1px solid rgba(212,160,23,.15)', cursor: 'pointer',
+            border: '1px solid rgba(10,125,92,.15)', cursor: 'pointer',
           }}>Déconnexion</button>
         </div>
       </div>
@@ -163,15 +163,15 @@ export default function AdminProjets() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px' }}>
           <div>
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>Administration</div>
-            <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '40px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
+            <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '40px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
               Mes <em style={{ color: 'var(--gold)', fontWeight: 600 }}>projets.</em>
             </h1>
           </div>
           <button onClick={() => setShowForm(!showForm)} style={{
             padding: '12px 24px',
-            background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+            background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
             color: 'var(--black)', fontWeight: 600, fontSize: '12px',
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "'Inter', sans-serif",
             border: 'none', cursor: 'pointer',
           }}>
             {showForm ? 'Annuler' : '+ Nouveau projet'}
@@ -182,10 +182,10 @@ export default function AdminProjets() {
         {showForm && (
           <div style={{
             background: 'var(--bg2)', padding: '32px',
-            border: '1px solid rgba(212,160,23,.2)',
+            border: '1px solid rgba(10,125,92,.2)',
             marginBottom: '24px',
           }}>
-            <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>
+            <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)', marginBottom: '24px' }}>
               Nouveau projet
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
@@ -195,8 +195,8 @@ export default function AdminProjets() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Client *</label>
                 <select value={clientId} onChange={e => setClientId(e.target.value)} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }}>
                   <option value="">Sélectionner un client</option>
                   {clients.map(c => (
@@ -210,8 +210,8 @@ export default function AdminProjets() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Nom du projet *</label>
                 <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Site vitrine XYZ" style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }} />
               </div>
 
@@ -220,8 +220,8 @@ export default function AdminProjets() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Description</label>
                 <textarea value={description} onChange={e => setDescription(e.target.value)} placeholder="Description du projet..." rows={3} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none', resize: 'vertical',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none', resize: 'vertical',
                 }} />
               </div>
 
@@ -230,8 +230,8 @@ export default function AdminProjets() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Statut</label>
                 <select value={status} onChange={e => setStatus(e.target.value)} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }}>
                   <option value="en_cours">En cours</option>
                   <option value="revision">En révision</option>
@@ -242,7 +242,7 @@ export default function AdminProjets() {
               {/* Avancement */}
               <div>
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Avancement : {progress}%</label>
-                <input type="range" min="0" max="100" value={progress} onChange={e => setProgress(Number(e.target.value))} style={{ width: '100%', accentColor: '#d4a017' }} />
+                <input type="range" min="0" max="100" value={progress} onChange={e => setProgress(Number(e.target.value))} style={{ width: '100%', accentColor: '#0A7D5C' }} />
               </div>
 
               {/* Budget */}
@@ -250,8 +250,8 @@ export default function AdminProjets() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Budget (€)</label>
                 <input type="number" value={budget} onChange={e => setBudget(e.target.value)} placeholder="1500" style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }} />
               </div>
 
@@ -260,17 +260,17 @@ export default function AdminProjets() {
                 <label style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', display: 'block', marginBottom: '8px' }}>Date de livraison</label>
                 <input type="date" value={deliveryDate} onChange={e => setDeliveryDate(e.target.value)} style={{
                   width: '100%', padding: '12px 16px',
-                  background: 'var(--bg)', border: '1px solid rgba(212,160,23,.15)',
-                  color: 'var(--white)', fontFamily: "'Outfit', sans-serif", fontSize: '13px', outline: 'none',
+                  background: 'var(--bg)', border: '1px solid rgba(10,125,92,.15)',
+                  color: 'var(--white)', fontFamily: "'Inter', sans-serif", fontSize: '13px', outline: 'none',
                 }} />
               </div>
             </div>
 
             <button onClick={handleCreate} disabled={saving} style={{
               marginTop: '24px', padding: '14px 32px',
-              background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+              background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
               color: 'var(--black)', fontWeight: 600, fontSize: '13px',
-              fontFamily: "'Outfit', sans-serif", border: 'none', cursor: 'pointer',
+              fontFamily: "'Inter', sans-serif", border: 'none', cursor: 'pointer',
             }}>
               {saving ? 'Création...' : 'Créer le projet →'}
             </button>
@@ -280,8 +280,8 @@ export default function AdminProjets() {
         {/* Liste projets */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {projects.length === 0 ? (
-            <div style={{ background: 'var(--bg2)', padding: '48px', border: '1px solid rgba(212,160,23,.08)', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '20px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>
+            <div style={{ background: 'var(--bg2)', padding: '48px', border: '1px solid rgba(10,125,92,.08)', textAlign: 'center' }}>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '20px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>
                 Aucun projet pour le moment.
               </div>
             </div>
@@ -289,7 +289,7 @@ export default function AdminProjets() {
             projects.map(project => (
               <div key={project.id} style={{
                 background: 'var(--bg2)', padding: '24px 28px',
-                border: '1px solid rgba(212,160,23,.08)',
+                border: '1px solid rgba(10,125,92,.08)',
                 borderLeft: `3px solid ${getStatusColor(project.status)}`,
                 display: 'grid', gridTemplateColumns: '1fr auto',
                 alignItems: 'center', gap: '24px',
@@ -299,7 +299,7 @@ export default function AdminProjets() {
                     <div style={{ fontSize: '16px', fontWeight: 500, color: 'var(--white)' }}>{project.name}</div>
                     <span style={{
                       fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '1px',
-                      padding: '3px 8px', background: 'rgba(212,160,23,.1)',
+                      padding: '3px 8px', background: 'rgba(10,125,92,.1)',
                       color: getStatusColor(project.status), textTransform: 'uppercase',
                     }}>{getStatusLabel(project.status)}</span>
                   </div>
@@ -307,8 +307,8 @@ export default function AdminProjets() {
 
                   {/* Barre progression */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <div style={{ flex: 1, height: '3px', background: 'rgba(212,160,23,.1)', borderRadius: '2px' }}>
-                      <div style={{ height: '100%', width: `${project.progress}%`, background: 'linear-gradient(90deg, #f5d480, #d4a017)', borderRadius: '2px' }} />
+                    <div style={{ flex: 1, height: '3px', background: 'rgba(10,125,92,.1)', borderRadius: '2px' }}>
+                      <div style={{ height: '100%', width: `${project.progress}%`, background: 'linear-gradient(90deg, #12B886, #0A7D5C)', borderRadius: '2px' }} />
                     </div>
                     <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: 'var(--gold)' }}>{project.progress}%</span>
                   </div>
@@ -316,7 +316,7 @@ export default function AdminProjets() {
 
                 <div style={{ textAlign: 'right' }}>
                   {project.budget && (
-                    <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)' }}>{project.budget}€</div>
+                    <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', fontWeight: 600, color: 'var(--gold)' }}>{project.budget}€</div>
                   )}
                   {project.delivery_date && (
                     <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', color: 'var(--blue-muted)', marginTop: '4px' }}>

@@ -8,7 +8,7 @@ export default function MentionsLegales() {
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '12px' }}>
             Informations légales
           </div>
-          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '52px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
+          <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '52px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
             Mentions <em style={{ color: 'var(--gold)', fontWeight: 600 }}>légales.</em>
           </h1>
           <div style={{ width: '60px', height: '1px', background: 'var(--gold)', marginTop: '24px', opacity: 0.4 }} />
@@ -69,12 +69,12 @@ export default function MentionsLegales() {
         ].map((section, i) => (
           <div key={i} style={{ marginBottom: '40px' }}>
             <h2 style={{
-              fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', fontWeight: 600,
+              fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', fontWeight: 600,
               color: 'var(--gold)', marginBottom: '16px',
             }}>{section.title}</h2>
             {section.content.map((line, j) => (
               <p key={j} style={{
-                fontFamily: "'Outfit', sans-serif", fontSize: '15px', lineHeight: 1.8,
+                fontFamily: "'Inter', sans-serif", fontSize: '15px', lineHeight: 1.8,
                 color: 'rgba(138,154,181,.8)', marginBottom: '8px',
               }}>{line}</p>
             ))}
@@ -83,8 +83,8 @@ export default function MentionsLegales() {
 
         <div style={{
           marginTop: '48px', padding: '20px 24px',
-          border: '1px solid rgba(212,160,23,.1)',
-          background: 'rgba(212,160,23,.04)',
+          border: '1px solid rgba(10,125,92,.1)',
+          background: 'rgba(10,125,92,.04)',
         }}>
           <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '10px', color: 'var(--blue-muted)', letterSpacing: '1px' }}>
             Dernière mise à jour : Juin 2026

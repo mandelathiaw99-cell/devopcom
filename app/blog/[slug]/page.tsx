@@ -13,7 +13,7 @@ const articles = [
     category: 'Développement Web',
     date: '04 Juin 2026',
     readTime: '5 min',
-    color: '#2563eb',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80',
     sections: [
       {
@@ -87,7 +87,7 @@ const articles = [
     category: 'Communication',
     date: '03 Juin 2026',
     readTime: '7 min',
-    color: '#f953c6',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&q=80',
     sections: [
       {
@@ -153,7 +153,7 @@ const articles = [
     category: 'Conseils',
     date: '01 Juin 2026',
     readTime: '6 min',
-    color: '#d4a017',
+    color: '#0A7D5C',
     image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=80',
     sections: [
       {
@@ -219,7 +219,7 @@ const articles = [
     category: 'Stratégie Digitale',
     date: '28 Mai 2026',
     readTime: '4 min',
-    color: '#06b6d4',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&q=80',
     sections: [
       {
@@ -277,7 +277,7 @@ const articles = [
     category: 'Stratégie Digitale',
     date: '25 Mai 2026',
     readTime: '8 min',
-    color: '#7c3aed',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=1200&q=80',
     sections: [
       {
@@ -335,7 +335,7 @@ const articles = [
     category: 'Développement Web',
     date: '20 Mai 2026',
     readTime: '10 min',
-    color: '#2563eb',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80',
     sections: [
       {
@@ -393,7 +393,7 @@ const articles = [
     category: 'Communication',
     date: '15 Mai 2026',
     readTime: '6 min',
-    color: '#f953c6',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=1200&q=80',
     sections: [
       {
@@ -443,7 +443,7 @@ const articles = [
     category: 'Conseils',
     date: '10 Mai 2026',
     readTime: '5 min',
-    color: '#d4a017',
+    color: '#0A7D5C',
     image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80',
     sections: [
       {
@@ -506,12 +506,12 @@ export default function BlogPost() {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', paddingTop: '68px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '96px', color: 'var(--gold)', fontWeight: 300 }}>404</div>
+          <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '96px', color: 'var(--gold)', fontWeight: 300 }}>404</div>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '12px', color: 'var(--blue-muted)', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '24px' }}>Article non trouvé</div>
           <Link href="/blog" style={{
-            fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: '14px',
+            fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '14px',
             color: 'var(--black)', textDecoration: 'none', padding: '14px 32px',
-            background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)', display: 'inline-block',
+            background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)', display: 'inline-block',
           }}>← Retour au blog</Link>
         </div>
       </div>
@@ -565,7 +565,7 @@ export default function BlogPost() {
             }}>{article.category}</span>
 
             <h1 style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: 'clamp(28px, 4vw, 56px)', fontWeight: 300,
               lineHeight: 1.05, color: 'var(--white)',
               marginBottom: '16px', marginTop: '10px',
@@ -598,17 +598,17 @@ export default function BlogPost() {
             if (section.type === 'intro') {
               return (
                 <p key={i} style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "'Space Grotesk', sans-serif",
                   fontSize: '22px', color: 'var(--blue-muted)',
                   fontStyle: 'italic', lineHeight: 1.7, marginBottom: '48px',
-                  paddingBottom: '48px', borderBottom: '1px solid rgba(212,160,23,.08)',
+                  paddingBottom: '48px', borderBottom: '1px solid rgba(10,125,92,.08)',
                 }}>{section.text}</p>
               )
             }
             if (section.type === 'heading') {
               return (
                 <h2 key={i} style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "'Space Grotesk', sans-serif",
                   fontSize: '36px', fontWeight: 600,
                   color: article.color, marginTop: '48px', marginBottom: '20px', lineHeight: 1,
                 }}>{section.text}</h2>
@@ -649,11 +649,11 @@ export default function BlogPost() {
                     <div key={j} style={{
                       padding: '24px', textAlign: 'center',
                       background: 'var(--bg2)',
-                      border: '1px solid rgba(212,160,23,.08)',
+                      border: '1px solid rgba(10,125,92,.08)',
                       borderTop: `2px solid ${article.color}`,
                     }}>
                       <div style={{
-                        fontFamily: "'Cormorant Garamond', serif",
+                        fontFamily: "'Space Grotesk', sans-serif",
                         fontSize: '36px', fontWeight: 600,
                         color: article.color, lineHeight: 1,
                       }}>{stat.value}</div>
@@ -676,7 +676,7 @@ export default function BlogPost() {
                   background: 'var(--bg2)',
                 }}>
                   <p style={{
-                    fontFamily: "'Cormorant Garamond', serif",
+                    fontFamily: "'Space Grotesk', sans-serif",
                     fontSize: '22px', fontStyle: 'italic',
                     color: 'var(--white)', lineHeight: 1.6, marginBottom: '12px',
                   }}>"{section.text}"</p>
@@ -699,13 +699,13 @@ export default function BlogPost() {
           viewport={{ once: true }}
           style={{
             marginTop: '60px', padding: '48px',
-            background: 'var(--bg2)', border: '1px solid rgba(212,160,23,.15)',
+            background: 'var(--bg2)', border: '1px solid rgba(10,125,92,.15)',
             borderLeft: `3px solid ${article.color}`,
             textAlign: 'center',
           }}
         >
           <div style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: '32px', fontWeight: 300, color: 'var(--white)', marginBottom: '12px',
           }}>
             Vous avez un projet digital ?
@@ -716,9 +716,9 @@ export default function BlogPost() {
           </p>
           <Link href="/devis" style={{
             display: 'inline-block',
-            fontFamily: "'Outfit', sans-serif", fontWeight: 600, fontSize: '14px',
+            fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: '14px',
             color: 'var(--black)', textDecoration: 'none', padding: '16px 40px',
-            background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+            background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
           }}>Démarrer mon projet →</Link>
         </motion.div>
 
@@ -734,7 +734,7 @@ export default function BlogPost() {
               <Link key={rel.slug} href={`/blog/${rel.slug}`} style={{ textDecoration: 'none' }}>
                 <div style={{
                   background: 'var(--bg2)',
-                  border: '1px solid rgba(212,160,23,.08)',
+                  border: '1px solid rgba(10,125,92,.08)',
                   borderTop: `2px solid ${rel.color}`,
                   overflow: 'hidden',
                 }}>
@@ -751,7 +751,7 @@ export default function BlogPost() {
                       color: rel.color, marginBottom: '8px',
                     }}>{rel.category}</div>
                     <div style={{
-                      fontFamily: "'Cormorant Garamond', serif",
+                      fontFamily: "'Space Grotesk', sans-serif",
                       fontSize: '14px', fontWeight: 600,
                       color: 'var(--white)', lineHeight: 1.3,
                     }}>{rel.title}</div>

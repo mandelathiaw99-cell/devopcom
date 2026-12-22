@@ -14,7 +14,7 @@ const articles = [
     category: 'Développement Web',
     date: '04 Juin 2026',
     readTime: '5 min',
-    color: '#2563eb',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80',
   },
   {
@@ -24,7 +24,7 @@ const articles = [
     category: 'Communication',
     date: '03 Juin 2026',
     readTime: '7 min',
-    color: '#f953c6',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&q=80',
   },
   {
@@ -34,7 +34,7 @@ const articles = [
     category: 'Conseils',
     date: '01 Juin 2026',
     readTime: '6 min',
-    color: '#d4a017',
+    color: '#0A7D5C',
     image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80',
   },
   {
@@ -44,7 +44,7 @@ const articles = [
     category: 'Stratégie Digitale',
     date: '28 Mai 2026',
     readTime: '4 min',
-    color: '#06b6d4',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80',
   },
   {
@@ -54,7 +54,7 @@ const articles = [
     category: 'Stratégie Digitale',
     date: '25 Mai 2026',
     readTime: '8 min',
-    color: '#7c3aed',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80',
   },
   {
@@ -64,7 +64,7 @@ const articles = [
     category: 'Développement Web',
     date: '20 Mai 2026',
     readTime: '10 min',
-    color: '#2563eb',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80',
   },
   {
@@ -74,7 +74,7 @@ const articles = [
     category: 'Communication',
     date: '15 Mai 2026',
     readTime: '6 min',
-    color: '#f953c6',
+    color: '#0B1B33',
     image: 'https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=800&q=80',
   },
   {
@@ -84,7 +84,7 @@ const articles = [
     category: 'Conseils',
     date: '10 Mai 2026',
     readTime: '5 min',
-    color: '#d4a017',
+    color: '#0A7D5C',
     image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80',
   },
 ]
@@ -102,7 +102,7 @@ export default function Blog() {
       {/* Header */}
       <div style={{
         padding: '80px 56px 60px',
-        borderBottom: '1px solid rgba(212,160,23,.08)',
+        borderBottom: '1px solid rgba(10,125,92,.08)',
       }}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -118,7 +118,7 @@ export default function Blog() {
           </div>
 
           <h1 style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(48px, 8vw, 100px)', fontWeight: 300,
             lineHeight: .88, letterSpacing: '-2px', color: 'var(--white)', marginBottom: '24px',
           }}>
@@ -127,7 +127,7 @@ export default function Blog() {
           </h1>
 
           <p style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(16px, 2vw, 20px)', color: 'var(--blue-muted)',
             fontStyle: 'italic', maxWidth: '600px', lineHeight: 1.7,
           }}>
@@ -152,9 +152,9 @@ export default function Blog() {
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
                 padding: '8px 16px', cursor: 'pointer',
-                background: activeCategory === cat ? 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)' : 'transparent',
+                background: activeCategory === cat ? 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)' : 'transparent',
                 color: activeCategory === cat ? 'var(--black)' : 'var(--blue-muted)',
-                border: activeCategory === cat ? 'none' : '1px solid rgba(212,160,23,.15)',
+                border: activeCategory === cat ? 'none' : '1px solid rgba(10,125,92,.15)',
               }}
             >{cat}</motion.button>
           ))}
@@ -173,7 +173,7 @@ export default function Blog() {
               <div style={{
                 display: 'grid', gridTemplateColumns: '1fr 1fr',
                 background: 'var(--bg2)',
-                border: '1px solid rgba(212,160,23,.08)',
+                border: '1px solid rgba(10,125,92,.08)',
                 borderTop: `3px solid ${articles[0].color}`,
                 overflow: 'hidden',
                 marginBottom: '48px',
@@ -188,7 +188,7 @@ export default function Blog() {
                     marginBottom: '20px', display: 'inline-block',
                   }}>À la une</span>
                   <h2 style={{
-                    fontFamily: "'Cormorant Garamond', serif",
+                    fontFamily: "'Space Grotesk', sans-serif",
                     fontSize: '36px', fontWeight: 600,
                     color: 'var(--white)', lineHeight: 1.15, marginBottom: '16px', marginTop: '12px',
                   }}>{articles[0].title}</h2>
@@ -236,10 +236,10 @@ export default function Blog() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
-              whileHover={{ y: -6, boxShadow: '0 20px 60px rgba(212,160,23,.08)' }}
+              whileHover={{ y: -6, boxShadow: '0 20px 60px rgba(10,125,92,.08)' }}
               style={{
                 background: 'var(--bg2)',
-                border: '1px solid rgba(212,160,23,.08)',
+                border: '1px solid rgba(10,125,92,.08)',
                 borderTop: `3px solid ${article.color}`,
                 overflow: 'hidden',
               }}
@@ -271,7 +271,7 @@ export default function Blog() {
 
                 {/* Titre */}
                 <h2 style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "'Space Grotesk', sans-serif",
                   fontSize: '22px', fontWeight: 600,
                   color: 'var(--white)', lineHeight: 1.2, marginBottom: '12px',
                 }}>{article.title}</h2>
@@ -285,7 +285,7 @@ export default function Blog() {
                 {/* Footer */}
                 <div style={{
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  paddingTop: '16px', borderTop: '1px solid rgba(212,160,23,.06)',
+                  paddingTop: '16px', borderTop: '1px solid rgba(10,125,92,.06)',
                 }}>
                   <span style={{
                     fontFamily: "'JetBrains Mono', monospace",

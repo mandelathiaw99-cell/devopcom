@@ -48,7 +48,7 @@ export default function Testimonials() {
         </div>
 
         <h2 style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Space Grotesk', sans-serif",
           fontSize: 'clamp(44px, 6vw, 80px)', fontWeight: 300,
           lineHeight: .92, marginBottom: '56px', letterSpacing: '-1px', color: 'var(--white)',
         }}>
@@ -68,10 +68,10 @@ export default function Testimonials() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.15, duration: 0.6 }}
-            whileHover={{ y: -6, boxShadow: '0 20px 60px rgba(212,160,23,.08)' }}
+            whileHover={{ y: -6, boxShadow: '0 20px 60px rgba(10,125,92,.08)' }}
             style={{
               background: 'var(--bg3)', padding: '36px 30px',
-              border: '1px solid rgba(212,160,23,.08)',
+              border: '1px solid rgba(10,125,92,.08)',
               borderTop: '2px solid var(--gold)',
               position: 'relative', overflow: 'hidden',
             }}
@@ -82,14 +82,14 @@ export default function Testimonials() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.15 + 0.3 }}
               style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: '56px', fontWeight: 600,
                 color: 'var(--gold)', lineHeight: .8,
                 marginBottom: '16px',
               }}>"</motion.div>
 
             <p style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: '16px', color: 'var(--white2)',
               lineHeight: 1.7, fontStyle: 'italic', marginBottom: '22px',
             }}>{t.quote}</p>
@@ -99,9 +99,9 @@ export default function Testimonials() {
                 whileHover={{ scale: 1.1 }}
                 style={{
                   width: '36px', height: '36px', borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                  background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "'Space Grotesk', sans-serif",
                   fontSize: '18px', fontWeight: 600, color: 'var(--black)',
                   flexShrink: 0,
                 }}>{t.initial}</motion.div>

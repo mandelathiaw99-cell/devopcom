@@ -79,7 +79,7 @@ export default function Packs() {
         display: 'flex', flexDirection: 'column', gap: '24px', marginBottom: '52px',
       }}>
         <h2 style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Space Grotesk', sans-serif",
           fontSize: 'clamp(44px, 6vw, 80px)', fontWeight: 300,
           lineHeight: .92, letterSpacing: '-1px', color: 'var(--white)',
         }}>
@@ -106,18 +106,18 @@ export default function Packs() {
             style={{
               background: pack.hot ? 'var(--bg)' : 'var(--bg3)',
               padding: '38px 30px',
-              border: pack.hot ? '1px solid rgba(212,160,23,.35)' : '1px solid rgba(212,160,23,.08)',
+              border: pack.hot ? '1px solid rgba(10,125,92,.35)' : '1px solid rgba(10,125,92,.08)',
               position: 'relative', overflow: 'hidden',
               transition: 'transform .3s, box-shadow .3s',
-              boxShadow: pack.hot ? '0 0 40px rgba(212,160,23,.08)' : 'none',
+              boxShadow: pack.hot ? '0 0 40px rgba(10,125,92,.08)' : 'none',
             }}
             onMouseEnter={e => {
               e.currentTarget.style.transform = 'translateY(-5px)'
-              e.currentTarget.style.boxShadow = '0 20px 60px rgba(212,160,23,.12)'
+              e.currentTarget.style.boxShadow = '0 20px 60px rgba(10,125,92,.12)'
             }}
             onMouseLeave={e => {
               e.currentTarget.style.transform = 'translateY(0)'
-              e.currentTarget.style.boxShadow = pack.hot ? '0 0 40px rgba(212,160,23,.08)' : 'none'
+              e.currentTarget.style.boxShadow = pack.hot ? '0 0 40px rgba(10,125,92,.08)' : 'none'
             }}
           >
             {pack.hot && (
@@ -125,20 +125,20 @@ export default function Packs() {
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase',
                 padding: '4px 10px', marginBottom: '18px', display: 'inline-block',
-                background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+                background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
                 color: 'var(--black)',
               }}>✦ Populaire</div>
             )}
 
             <div style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: '28px', fontWeight: 600,
               color: pack.hot ? 'var(--gold3)' : 'var(--gold)',
               letterSpacing: '1px', marginBottom: '6px',
             }}>{pack.name}</div>
 
             <div style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "'Space Grotesk', sans-serif",
               fontSize: '52px', fontWeight: 600,
               color: 'var(--white)', lineHeight: 1,
             }}>{pack.price}</div>
@@ -154,14 +154,14 @@ export default function Packs() {
               lineHeight: 1.6, marginBottom: '20px',
             }}>{pack.desc}</p>
 
-            <div style={{ height: '1px', background: 'rgba(212,160,23,.08)', marginBottom: '18px' }} />
+            <div style={{ height: '1px', background: 'rgba(10,125,92,.08)', marginBottom: '18px' }} />
 
             <ul style={{ listStyle: 'none', marginBottom: '28px' }}>
               {pack.features.map(f => (
                 <li key={f} style={{
                   fontSize: '12px', color: 'var(--white2)',
                   padding: '8px 0',
-                  borderBottom: '1px solid rgba(212,160,23,.06)',
+                  borderBottom: '1px solid rgba(10,125,92,.06)',
                   display: 'flex', gap: '10px',
                 }}>
                   <span style={{ color: 'var(--gold)', flexShrink: 0 }}>▸</span>
@@ -175,9 +175,9 @@ export default function Packs() {
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
               textDecoration: 'none',
-              background: pack.hot ? 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)' : 'transparent',
+              background: pack.hot ? 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)' : 'transparent',
               color: pack.hot ? 'var(--black)' : 'var(--gold)',
-              border: pack.hot ? 'none' : '1px solid rgba(212,160,23,.25)',
+              border: pack.hot ? 'none' : '1px solid rgba(10,125,92,.25)',
             }}>
               {pack.name === 'Starter' ? 'Démarrer →' :
                pack.name === 'Pro' ? 'Choisir Pro →' :
@@ -189,8 +189,8 @@ export default function Packs() {
 
       <div style={{
         marginTop: '24px', padding: '18px 22px',
-        background: 'rgba(212,160,23,.06)',
-        border: '1px solid rgba(212,160,23,.12)',
+        background: 'rgba(10,125,92,.06)',
+        border: '1px solid rgba(10,125,92,.12)',
         display: 'flex', gap: '14px', alignItems: 'center',
       }}>
         <p style={{ fontSize: '12px', color: 'var(--blue-muted)', lineHeight: 1.6 }}>

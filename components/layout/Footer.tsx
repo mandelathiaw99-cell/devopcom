@@ -1,146 +1,72 @@
 import Link from 'next/link'
+import { Logo } from '@/components/layout/Navbar'
+
+const cols = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'Sites & applications web', href: '/#services' },
+      { label: 'E-commerce & paiements', href: '/#services' },
+      { label: 'Identité visuelle', href: '/#services' },
+      { label: 'Communication digitale', href: '/#services' },
+      { label: 'Maintenance', href: '/#services' },
+    ],
+  },
+  {
+    title: 'DevopCom',
+    links: [
+      { label: 'Réalisations', href: '/portfolio' },
+      { label: 'Tarifs', href: '/#tarifs' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Contact', href: '/contact' },
+      { label: 'Demander un devis', href: '/devis' },
+    ],
+  },
+  {
+    title: 'Informations légales',
+    links: [
+      { label: 'Mentions légales', href: '/mentions-legales' },
+      { label: 'CGV', href: '/cgv' },
+      { label: 'CGU', href: '/cgu' },
+      { label: 'Données personnelles', href: '/rgpd' },
+    ],
+  },
+]
 
 export default function Footer() {
   return (
-    <footer style={{
-      background: 'var(--bg2)',
-      padding: '52px 56px',
-      borderTop: '1px solid rgba(212,160,23,.08)',
-    }}>
-
-      {/* Top */}
-      <div style={{
-        display: 'grid', gridTemplateColumns: '1.2fr 1fr 1fr 1fr',
-        gap: '48px', marginBottom: '44px',
-        paddingBottom: '44px',
-        borderBottom: '1px solid rgba(212,160,23,.08)',
+    <footer style={{ background: '#fff', borderTop: '1px solid var(--line)', color: 'var(--muted)' }}>
+      <div className="dc-wrap footer-top" style={{
+        display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1fr', gap: '40px', padding: '64px 24px 40px',
       }}>
-
-        {/* Brand */}
         <div>
-          <div style={{
-            fontFamily: "'Orbitron', sans-serif",
-            fontSize: '18px', fontWeight: 900,
-            background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
-            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text', letterSpacing: '3px', marginBottom: '3px',
-          }}>DEVOP</div>
-          <div style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '7px', letterSpacing: '5px',
-            color: 'var(--gold)', textTransform: 'uppercase', marginBottom: '14px',
-          }}>C · O · M</div>
-          <p style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '8px', letterSpacing: '2px',
-            color: 'rgba(138,154,181,.4)', textTransform: 'uppercase', lineHeight: 1.8,
-          }}>
-            Votre digital, de A à Z.<br />
-            Bordeaux · France · Est. 2026
+          <Logo />
+          <p style={{ marginTop: '16px', fontSize: '15px', lineHeight: 1.6, maxWidth: '300px' }}>
+            Agence web et communication à Bordeaux. Sites, plateformes et contenus sur-mesure.
           </p>
+          <a href="mailto:contact@devopcom.fr" style={{ display: 'inline-block', marginTop: '16px', fontSize: '15px', fontWeight: 600, color: 'var(--green)', textDecoration: 'none' }}>
+            contact@devopcom.fr
+          </a>
         </div>
-
-        {/* Services */}
-        <div>
-          <div style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '8px', letterSpacing: '3px', textTransform: 'uppercase',
-            color: 'var(--gold)', opacity: .7, marginBottom: '18px',
-          }}>Services</div>
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {[
-              { label: 'Développement Web', href: '/#services' },
-              { label: 'Communication', href: '/#services' },
-              { label: 'Identité Visuelle', href: '/#services' },
-              { label: 'E-commerce', href: '/#services' },
-              { label: 'Consulting', href: '/#services' },
-            ].map(s => (
-              <li key={s.label}>
-                <Link href={s.href} style={{
-                  fontSize: '12px', color: 'var(--blue-muted)',
-                  textDecoration: 'none',
-                }}>{s.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Informations */}
-        <div>
-          <div style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '8px', letterSpacing: '3px', textTransform: 'uppercase',
-            color: 'var(--gold)', opacity: .7, marginBottom: '18px',
-          }}>Informations</div>
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {[
-              { label: 'À propos', href: '/#about' },
-              { label: 'Tarifs', href: '/#tarifs' },
-              { label: 'Portfolio', href: '/portfolio' },
-              { label: 'Blog', href: '/blog' },
-              { label: 'Contact', href: '/devis' },
-            ].map(s => (
-              <li key={s.label}>
-                <Link href={s.href} style={{
-                  fontSize: '12px', color: 'var(--blue-muted)',
-                  textDecoration: 'none',
-                }}>{s.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Legal */}
-        <div>
-          <div style={{
-            fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '8px', letterSpacing: '3px', textTransform: 'uppercase',
-            color: 'var(--gold)', opacity: .7, marginBottom: '18px',
-          }}>Légal</div>
-          <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {[
-              { label: 'Mentions légales', href: '/mentions-legales' },
-              { label: 'CGV', href: '/cgv' },
-              { label: 'CGU', href: '/cgu' },
-              { label: 'RGPD', href: '/rgpd' },
-            ].map(s => (
-              <li key={s.label}>
-                <Link href={s.href} style={{
-                  fontSize: '12px', color: 'var(--blue-muted)',
-                  textDecoration: 'none',
-                }}>{s.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {cols.map(col => (
+          <nav key={col.title} aria-label={col.title}>
+            <h2 className="dc-h" style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ink)', marginBottom: '16px' }}>{col.title}</h2>
+            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {col.links.map(l => (
+                <li key={l.label}>
+                  <Link href={l.href} style={{ fontSize: '14px', color: 'var(--muted)', textDecoration: 'none' }}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
-
-      {/* Bottom */}
-      <div style={{
-        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+      <div className="dc-wrap" style={{
+        display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '12px',
+        padding: '20px 24px 32px', borderTop: '1px solid var(--line)', fontSize: '13px',
       }}>
-        <p style={{
-          fontFamily: "'JetBrains Mono', monospace",
-          fontSize: '8px', letterSpacing: '2px',
-          color: 'rgba(138,154,181,.25)', textTransform: 'uppercase',
-        }}>
-          © 2026 DevopCom — Entrepreneur individuel · SIREN 107 384 620
-        </p>
-        <div style={{ display: 'flex', gap: '8px' }}>
-          {[
-            { label: 'in', href: 'https://linkedin.com' },
-            { label: 'ig', href: 'https://instagram.com' },
-            { label: 'gh', href: 'https://github.com/mandelathiaw99-cell/devopcom' },
-          ].map(s => (
-            <Link key={s.label} href={s.href} target="_blank" style={{
-              width: '32px', height: '32px',
-              border: '1px solid rgba(212,160,23,.15)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '12px', textDecoration: 'none',
-              color: 'var(--blue-muted)',
-            }}>{s.label}</Link>
-          ))}
-        </div>
+        <span>© 2026 DevopCom · Entrepreneur individuel · SIREN 107 384 620 · Bordeaux</span>
+        <a href="https://github.com/mandelathiaw99-cell" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--muted)', textDecoration: 'none' }}>GitHub</a>
       </div>
     </footer>
   )

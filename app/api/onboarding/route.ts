@@ -1,57 +1,45 @@
-import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
+import { ADMIN_EMAIL, FROM, getResend, isEmail, layout, oneLine, tooMany } from '@/lib/mail'
 
 export async function POST(request: Request) {
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY)
-    const { email, name, projectName, projectType, budget } = await request.json()
+    if (tooMany(request)) {
+      return NextResponse.json({ error: 'Trop de demandes. Réessayez dans quelques minutes.' }, { status: 429 })
+    }
 
-    // Email de bienvenue au client
-    await resend.emails.send({
-      from: 'DevopCom <onboarding@resend.dev>',
-      to: 'mandelathiaw99@gmail.com',
-      subject: `🚀 Nouveau client onboardé — ${name}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <div style="background: #0a1220; padding: 32px; border-bottom: 3px solid #d4a017;">
-            <h1 style="color: #d4a017; font-size: 24px; margin: 0;">DevopCom — Nouveau client</h1>
-          </div>
-          <div style="background: #f5f5f5; padding: 32px;">
-            <h2 style="color: #1a1610;">🎉 ${name} vient de s'onboarder !</h2>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Email</td>
-                <td style="padding: 10px; color: #1a1610;">${email}</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Projet</td>
-                <td style="padding: 10px; color: #1a1610;">${projectName}</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #ddd;">
-                <td style="padding: 10px; font-weight: bold; color: #666;">Type</td>
-                <td style="padding: 10px; color: #1a1610;">${projectType || '—'}</td>
-              </tr>
-              <tr>
-                <td style="padding: 10px; font-weight: bold; color: #666;">Budget</td>
-                <td style="padding: 10px; color: #1a1610;">${budget ? budget + '€' : '—'}</td>
-              </tr>
-            </table>
-            <div style="margin-top: 24px; padding: 16px; background: #d4a017; text-align: center;">
-              <a href="mailto:${email}" style="color: #000; font-weight: bold; text-decoration: none; font-size: 16px;">
-                Contacter ${name} →
-              </a>
-            </div>
-          </div>
-          <div style="background: #0a1220; padding: 20px; text-align: center;">
-            <p style="color: #8a9ab5; font-size: 12px; margin: 0;">© 2026 DevopCom — Bordeaux, France</p>
-          </div>
-        </div>
-      `,
+    const body = await request.json().catch(() => null)
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json({ error: 'Requête invalide' }, { status: 400 })
+    }
+
+    const name = oneLine(body.name, 80)
+    const email = String(body.email ?? '').trim()
+    const projectName = oneLine(body.projectName, 120)
+    const projectType = oneLine(body.projectType, 80)
+    const budgetRaw = oneLine(body.budget, 20)
+    const budget = budgetRaw ? `${budgetRaw} €` : ''
+
+    if (!name || !isEmail(email)) {
+      return NextResponse.json({ error: 'Nom et email valide obligatoires.' }, { status: 400 })
+    }
+
+    await getResend().emails.send({
+      from: FROM,
+      to: ADMIN_EMAIL,
+      replyTo: email,
+      subject: `Nouveau client inscrit : ${name}`,
+      html: layout('DevopCom · Nouveau client', [
+        ['Nom', name],
+        ['Email', email],
+        ['Projet', projectName],
+        ['Type', projectType],
+        ['Budget', budget],
+      ], email),
     })
 
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Onboarding error:', error)
-    return NextResponse.json({ error: 'Erreur envoi email' }, { status: 500 })
+    return NextResponse.json({ error: "Erreur lors de l'envoi" }, { status: 500 })
   }
 }

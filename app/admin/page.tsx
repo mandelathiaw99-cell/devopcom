@@ -69,7 +69,7 @@ export default function Admin() {
 
   if (loading) return (
     <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
+      <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '24px', color: 'var(--gold)', fontStyle: 'italic' }}>Chargement...</div>
     </div>
   )
 
@@ -87,14 +87,14 @@ export default function Admin() {
       {/* Sidebar Admin */}
       <div style={{
         width: '220px', background: 'var(--bg2)',
-        borderRight: '1px solid rgba(212,160,23,.08)',
+        borderRight: '1px solid rgba(10,125,92,.08)',
         display: 'flex', flexDirection: 'column',
         position: 'fixed', top: 0, left: 0, bottom: 0,
       }}>
-        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '24px 20px', borderBottom: '1px solid rgba(10,125,92,.08)' }}>
           <div style={{
-            fontFamily: "'Orbitron', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
-            background: 'linear-gradient(90deg, #f953c6, #7c3aed, #2563eb, #06b6d4)',
+            fontFamily: "'Space Grotesk', sans-serif", fontSize: '14px', fontWeight: 900, letterSpacing: '2px',
+            background: 'linear-gradient(90deg, #0B1B33, #0B1B33, #0B1B33, #0B1B33)',
             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', lineHeight: 1,
           }}>DEVOP</div>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '7px', letterSpacing: '4px', color: 'var(--gold)', textTransform: 'uppercase', opacity: .7 }}>C · O · M · ADMIN</div>
@@ -107,24 +107,24 @@ export default function Admin() {
               color: item.href === '/admin' ? 'var(--gold)' : 'rgba(138,154,181,.6)',
               textDecoration: 'none',
               borderLeft: item.href === '/admin' ? '2px solid var(--gold)' : '2px solid transparent',
-              background: item.href === '/admin' ? 'rgba(212,160,23,.04)' : 'transparent',
+              background: item.href === '/admin' ? 'rgba(10,125,92,.04)' : 'transparent',
             }}>{item.label}</Link>
           ))}
         </nav>
-        <div style={{ padding: '20px', borderTop: '1px solid rgba(212,160,23,.08)' }}>
+        <div style={{ padding: '20px', borderTop: '1px solid rgba(10,125,92,.08)' }}>
           <Link href="/" style={{
             display: 'block', textAlign: 'center', padding: '8px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px',
             letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', textDecoration: 'none',
-            border: '1px solid rgba(212,160,23,.15)',
+            border: '1px solid rgba(10,125,92,.15)',
             marginBottom: '8px',
           }}>← Site public</Link>
           <button onClick={async () => { await supabase.auth.signOut(); router.push('/') }} style={{
             width: '100%', padding: '10px',
             fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '2px', textTransform: 'uppercase',
             color: 'var(--blue-muted)', background: 'transparent',
-            border: '1px solid rgba(212,160,23,.15)', cursor: 'pointer',
+            border: '1px solid rgba(10,125,92,.15)', cursor: 'pointer',
           }}>Déconnexion</button>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function Admin() {
 
         <div style={{ marginBottom: '32px' }}>
           <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '9px', letterSpacing: '3px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '8px' }}>Administration</div>
-          <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '40px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
+          <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '40px', fontWeight: 300, color: 'var(--white)', lineHeight: 1 }}>
             Dashboard <em style={{ color: 'var(--gold)', fontWeight: 600 }}>Admin.</em>
           </h1>
         </div>
@@ -150,21 +150,21 @@ export default function Admin() {
           ].map(kpi => (
             <div key={kpi.label} style={{
               background: 'var(--bg2)', padding: '20px',
-              border: '1px solid rgba(212,160,23,.08)',
+              border: '1px solid rgba(10,125,92,.08)',
               borderBottom: '2px solid var(--gold)',
             }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '36px', fontWeight: 600, color: 'var(--gold)', lineHeight: 1 }}>{kpi.val}</div>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '36px', fontWeight: 600, color: 'var(--gold)', lineHeight: 1 }}>{kpi.val}</div>
               <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '1px', textTransform: 'uppercase', color: 'var(--blue-muted)', marginTop: '4px' }}>{kpi.label}</div>
             </div>
           ))}
         </div>
 
         {/* Clients récents */}
-        <div style={{ background: 'var(--bg2)', border: '1px solid rgba(212,160,23,.08)', overflow: 'hidden' }}>
+        <div style={{ background: 'var(--bg2)', border: '1px solid rgba(10,125,92,.08)', overflow: 'hidden' }}>
           <div style={{
             padding: '16px 24px',
-            borderBottom: '1px solid rgba(212,160,23,.08)',
-            background: 'rgba(212,160,23,.04)',
+            borderBottom: '1px solid rgba(10,125,92,.08)',
+            background: 'rgba(10,125,92,.04)',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           }}>
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gold)', opacity: .7 }}>
@@ -178,7 +178,7 @@ export default function Admin() {
 
           {recentClients.length === 0 ? (
             <div style={{ padding: '32px', textAlign: 'center' }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>
+              <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '16px', color: 'var(--blue-muted)', fontStyle: 'italic' }}>
                 Aucun client pour le moment
               </div>
             </div>
@@ -187,7 +187,7 @@ export default function Admin() {
               <div key={client.id} style={{
                 display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto',
                 padding: '16px 24px',
-                borderBottom: i < recentClients.length - 1 ? '1px solid rgba(212,160,23,.05)' : 'none',
+                borderBottom: i < recentClients.length - 1 ? '1px solid rgba(10,125,92,.05)' : 'none',
                 alignItems: 'center',
               }}>
                 <div>
@@ -200,7 +200,7 @@ export default function Admin() {
                 </div>
                 <Link href={`/admin/clients`} style={{
                   fontFamily: "'JetBrains Mono', monospace", fontSize: '8px', letterSpacing: '1px',
-                  padding: '4px 12px', border: '1px solid rgba(212,160,23,.2)',
+                  padding: '4px 12px', border: '1px solid rgba(10,125,92,.2)',
                   color: 'var(--gold)', textDecoration: 'none', textTransform: 'uppercase',
                 }}>Voir →</Link>
               </div>

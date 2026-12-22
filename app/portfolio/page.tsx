@@ -82,7 +82,7 @@ const projects = [
     description: 'Conception et développement de la plateforme DevopCom — site vitrine premium, système d\'authentification, dashboard client, panel admin, questionnaire de devis automatique et système d\'emails automatisés.',
     tags: ['Next.js', 'Supabase', 'Framer Motion', 'Resend', 'Vercel'],
     url: 'https://devopcom.fr',
-    color: '#7c3aed',
+    color: '#0B1B33',
     metrics: [
       { val: '10+', label: 'Pages' },
       { val: 'SaaS', label: 'Architecture' },
@@ -98,7 +98,7 @@ export default function Portfolio() {
       {/* Header */}
       <div style={{
         padding: '80px 56px 60px',
-        borderBottom: '1px solid rgba(212,160,23,.08)',
+        borderBottom: '1px solid rgba(10,125,92,.08)',
         position: 'relative', overflow: 'hidden',
       }}>
         <motion.div
@@ -115,7 +115,7 @@ export default function Portfolio() {
           </div>
 
           <h1 style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(48px, 8vw, 100px)', fontWeight: 300,
             lineHeight: .88, letterSpacing: '-2px', color: 'var(--white)',
             marginBottom: '24px',
@@ -125,7 +125,7 @@ export default function Portfolio() {
           </h1>
 
           <p style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(16px, 2vw, 20px)', color: 'var(--blue-muted)',
             fontStyle: 'italic', maxWidth: '600px', lineHeight: 1.7,
           }}>
@@ -145,7 +145,7 @@ export default function Portfolio() {
             transition={{ delay: i * 0.1, duration: 0.7 }}
             style={{
               padding: '64px 0',
-              borderBottom: '1px solid rgba(212,160,23,.08)',
+              borderBottom: '1px solid rgba(10,125,92,.08)',
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
               gap: '48px',
@@ -156,9 +156,9 @@ export default function Portfolio() {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '20px' }}>
                 <span style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "'Space Grotesk', sans-serif",
                   fontSize: '72px', fontWeight: 600, lineHeight: 1,
-                  color: 'rgba(212,160,23,.08)',
+                  color: 'rgba(10,125,92,.08)',
                 }}>{project.num}</span>
                 <div>
                   <div style={{
@@ -167,7 +167,7 @@ export default function Portfolio() {
                     color: 'var(--gold)', marginBottom: '4px',
                   }}>{project.category} · {project.year}</div>
                   <h2 style={{
-                    fontFamily: "'Cormorant Garamond', serif",
+                    fontFamily: "'Space Grotesk', sans-serif",
                     fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 600,
                     color: 'var(--white)', lineHeight: .9,
                   }}>{project.title}</h2>
@@ -175,7 +175,7 @@ export default function Portfolio() {
               </div>
 
               <p style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: '16px', color: 'var(--blue-muted)',
                 fontStyle: 'italic', marginBottom: '8px',
               }}>{project.subtitle}</p>
@@ -231,13 +231,13 @@ export default function Portfolio() {
                   transition={{ delay: i * 0.1 + j * 0.1, duration: 0.5 }}
                   style={{
                     background: 'var(--bg2)', padding: '24px 28px',
-                    border: '1px solid rgba(212,160,23,.08)',
+                    border: '1px solid rgba(10,125,92,.08)',
                     borderLeft: `3px solid ${project.color}`,
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                   }}
                 >
                   <div style={{
-                    fontFamily: "'Cormorant Garamond', serif",
+                    fontFamily: "'Space Grotesk', sans-serif",
                     fontSize: '36px', fontWeight: 600,
                     color: project.color, lineHeight: 1,
                   }}>{metric.val}</div>
@@ -262,11 +262,11 @@ export default function Portfolio() {
           padding: '80px 56px',
           textAlign: 'center',
           background: 'var(--bg2)',
-          borderTop: '1px solid rgba(212,160,23,.08)',
+          borderTop: '1px solid rgba(10,125,92,.08)',
         }}
       >
         <div style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "'Space Grotesk', sans-serif",
           fontSize: 'clamp(32px, 5vw, 64px)', fontWeight: 300,
           color: 'var(--white)', marginBottom: '24px', lineHeight: 1,
         }}>
@@ -276,11 +276,11 @@ export default function Portfolio() {
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
           <Link href="/devis" style={{
             display: 'inline-block',
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "'Inter', sans-serif",
             fontWeight: 600, fontSize: '14px',
             color: 'var(--black)', textDecoration: 'none',
             padding: '18px 48px',
-            background: 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)',
+            background: 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)',
             clipPath: 'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px))',
           }}>
             Démarrer mon projet →

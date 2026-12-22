@@ -30,7 +30,7 @@ export default function About() {
     <section id="about" style={{
       padding: '112px 56px',
       background: 'var(--bg2)',
-      borderTop: '1px solid rgba(212,160,23,.08)',
+      borderTop: '1px solid rgba(10,125,92,.08)',
     }}>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
@@ -55,7 +55,7 @@ export default function About() {
           transition={{ duration: 0.8 }}
         >
           <h2 style={{
-            fontFamily: "'Cormorant Garamond', serif",
+            fontFamily: "'Space Grotesk', sans-serif",
             fontSize: 'clamp(44px, 5vw, 68px)', fontWeight: 300,
             lineHeight: .92, marginBottom: '24px', letterSpacing: '-1px', color: 'var(--white)',
           }}>
@@ -78,12 +78,12 @@ export default function About() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05, duration: 0.3 }}
-                whileHover={{ borderColor: 'rgba(212,160,23,.5)', color: 'var(--gold)' }}
+                whileHover={{ borderColor: 'rgba(10,125,92,.5)', color: 'var(--gold)' }}
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",
                   fontSize: '8px', letterSpacing: '2px', textTransform: 'uppercase',
                   padding: '5px 12px',
-                  border: '1px solid rgba(212,160,23,.15)',
+                  border: '1px solid rgba(10,125,92,.15)',
                   color: 'var(--blue-muted)',
                   cursor: 'default',
                 }}>{tag}</motion.span>
@@ -107,27 +107,27 @@ export default function About() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
               whileHover={!card.full ? {
-                borderColor: 'rgba(212,160,23,.25)',
-                boxShadow: '0 8px 32px rgba(212,160,23,.07)',
+                borderColor: 'rgba(10,125,92,.25)',
+                boxShadow: '0 8px 32px rgba(10,125,92,.07)',
               } : {}}
               style={{
                 gridColumn: card.full ? 'span 2' : 'span 1',
                 background: card.full
-                  ? 'linear-gradient(135deg, #f5d480, #d4a017, #b8860b)'
+                  ? 'linear-gradient(135deg, #12B886, #0A7D5C, #0A7D5C)'
                   : 'var(--bg3)',
                 padding: '28px 24px',
-                border: card.full ? 'none' : '1px solid rgba(212,160,23,.08)',
+                border: card.full ? 'none' : '1px solid rgba(10,125,92,.08)',
               }}
             >
               <div style={{
-                fontFamily: "'Cormorant Garamond', serif",
+                fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: '18px', fontWeight: 600,
                 color: card.full ? 'var(--black)' : 'var(--gold)',
                 marginBottom: '6px',
               }}>{card.title}</div>
               <p style={{
                 fontSize: '11px',
-                color: card.full ? 'rgba(6,13,24,.7)' : 'var(--blue-muted)',
+                color: card.full ? 'rgba(11,27,51,.45)' : 'var(--blue-muted)',
                 lineHeight: 1.6,
               }}>{card.desc}</p>
             </motion.div>
